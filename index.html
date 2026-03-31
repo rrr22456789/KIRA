@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a1a2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KIRA AI">
+<title>KIRA — Personal AI Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   SKEUOMORPHIC DESIGN SYSTEM
+   Dark brushed metal + glass + leather
+═══════════════════════════════════════ */
+:root {
+  --metal-dark: #0f0f14;
+  --metal-mid: #1c1c28;
+  --metal-light: #2a2a3e;
+  --metal-shine: #3d3d58;
+  --chrome: #8888aa;
+  --chrome-hi: #c8c8e0;
+  --chrome-lo: #44445a;
+  --gold: #c9a227;
+  --gold-hi: #f0d060;
+  --gold-lo: #8a6a10;
+  --purple-gem: #9b4dca;
+  --purple-glow: rgba(155,77,202,0.4);
+  --pink-gem: #e84393;
+  --pink-glow: rgba(232,67,147,0.3);
+  --glass-bg: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.1);
+  --text-hi: #e8e8f8;
+  --text-mid: #9090b8;
+  --text-lo: #404060;
+  --red-btn: #cc3333;
+  --green-btn: #33aa55;
+  --font: 'Josefin Sans', sans-serif;
+  --mono: 'Share Tech Mono', monospace;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body {
+  height: 100%; width: 100%;
+  background: var(--metal-dark);
+  color: var(--text-hi);
+  font-family: var(--font);
+  overflow: hidden;
+  position: fixed;
+  /* Brushed metal texture via repeating gradient */
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      transparent 0px, transparent 2px,
+      rgba(255,255,255,0.012) 2px, rgba(255,255,255,0.012) 3px
+    ),
+    linear-gradient(180deg, #12121c 0%, #0a0a14 100%);
+}
+
+/* ── MAIN LAYOUT ── */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ── HEADER — Engraved metal plate ── */
+header {
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #232338 0%, #191928 40%, #141420 100%);
+  border-bottom: 1px solid #0a0a14;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 2px 8px rgba(0,0,0,0.6);
+  padding: 12px 18px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kira-logo {
+  display: flex;
+  flex-direction: column;
+}
+.kira-name {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 6px;
+  /* Engraved gold text effect */
+  background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 50%, var(--gold-lo) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8));
+}
+.kira-sub {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--text-lo);
+  font-family: var(--mono);
+  margin-top: 1px;
+}
+.hdr-btns {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Small metal toggle buttons */
+.meta-btn {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  /* Convex metal surface */
+  background: linear-gradient(145deg, #2e2e48 0%, #1a1a2c 50%, #111120 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.1),
+    inset 0 -1px 0 rgba(0,0,0,0.4),
+    2px 2px 5px rgba(0,0,0,0.5),
+    -1px -1px 3px rgba(255,255,255,0.04);
+  color: var(--text-mid);
+  transition: all 0.12s;
+}
+.meta-btn:active {
+  background: linear-gradient(145deg, #111120 0%, #1a1a2c 50%, #2e2e48 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(0,0,0,0.6),
+    inset 0 -1px 0 rgba(255,255,255,0.05),
+    1px 1px 2px rgba(0,0,0,0.4);
+  transform: translateY(1px);
+}
+
+/* ── KIRA FACE SECTION ── */
+#kira-stage {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 0 10px;
+  background: linear-gradient(180deg, #141420 0%, #0e0e1a 100%);
+  border-bottom: 1px solid #0a0a12;
+  box-shadow: inset 0 -8px 20px rgba(0,0,0,0.4);
+  gap: 10px;
+}
+
+/* Circular orb — gemstone effect */
+#orb-frame {
+  width: 108px; height: 108px;
+  border-radius: 50%;
+  position: relative;
+  /* Bezel ring */
+  background: linear-gradient(135deg, #3a3a58 0%, #1a1a28 40%, #0e0e1a 100%);
+  box-shadow:
+    0 0 0 3px #0a0a14,
+    0 0 0 5px #2a2a40,
+    0 0 0 6px #111120,
+    0 8px 24px rgba(0,0,0,0.8),
+    0 0 40px rgba(155,77,202,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.4s;
+}
+#orb-frame::before {
+  content:'';
+  position:absolute;
+  inset:3px;
+  border-radius:50%;
+  background: linear-gradient(135deg, #2a2a44 0%, #111122 100%);
+  z-index:0;
+}
+
+#orb {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Idle: purple gem */
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.25) 0%, transparent 40%),
+    radial-gradient(circle at 70% 75%, rgba(0,0,0,0.4) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #9b4dca 0%, #5b1d8a 50%, #2a0a40 100%);
+  box-shadow:
+    inset 0 4px 12px rgba(255,255,255,0.15),
+    inset 0 -4px 12px rgba(0,0,0,0.5),
+    0 0 20px rgba(155,77,202,0.3);
+}
+/* Orb highlight (glass lens effect) */
+#orb::after {
+  content:'';
+  position:absolute;
+  top: 8px; left: 12px;
+  width: 32px; height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.35) 0%, transparent 70%);
+  transform: rotate(-20deg);
+}
+
+/* Orb states */
+#orb-frame.listening #orb {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.3) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, #e84393 0%, #a01060 50%, #400020 100%);
+  box-shadow:
+    inset 0 4px 12px rgba(255,255,255,0.2),
+    inset 0 -4px 12px rgba(0,0,0,0.5),
+    0 0 30px rgba(232,67,147,0.5);
+  animation: orbPulse 0.7s ease-in-out infinite;
+}
+#orb-frame.thinking #orb {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.3) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, #f59e0b 0%, #b45309 50%, #451a03 100%);
+  box-shadow:
+    inset 0 4px 12px rgba(255,255,255,0.15),
+    inset 0 -4px 12px rgba(0,0,0,0.5),
+    0 0 30px rgba(245,158,11,0.4);
+  animation: orbThink 1.2s linear infinite;
+}
+#orb-frame.speaking #orb {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.3) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, #38bdf8 0%, #0369a1 50%, #082f49 100%);
+  box-shadow:
+    inset 0 4px 12px rgba(255,255,255,0.2),
+    inset 0 -4px 12px rgba(0,0,0,0.5),
+    0 0 30px rgba(56,189,248,0.5);
+  animation: orbSpeak 0.5s ease-in-out infinite;
+}
+#orb-frame.sleeping #orb {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.05) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, #2a2a3e 0%, #141420 100%);
+  box-shadow: inset 0 4px 12px rgba(0,0,0,0.5), 0 0 8px rgba(0,0,0,0.5);
+  opacity: 0.6;
+}
+
+@keyframes orbPulse {
+  0%,100%{transform:scale(1)} 50%{transform:scale(1.06)}
+}
+@keyframes orbThink {
+  0%{filter:hue-rotate(0deg)} 100%{filter:hue-rotate(360deg)}
+}
+@keyframes orbSpeak {
+  0%,100%{transform:scale(1)} 50%{transform:scale(1.04)}
+}
+
+/* Orb face icon */
+#orb-face {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  pointer-events: none;
+}
+
+/* Ring animations */
+.pulse-ring {
+  position: absolute;
+  width: 108px; height: 108px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(155,77,202,0.3);
+  animation: ringOut 2.5s ease-out infinite;
+  pointer-events: none;
+}
+.pulse-ring:nth-child(2) { animation-delay: 0.8s; }
+.pulse-ring:nth-child(3) { animation-delay: 1.6s; }
+#orb-frame.listening .pulse-ring { border-color: rgba(232,67,147,0.4); animation-duration: 0.8s; }
+#orb-frame.speaking .pulse-ring { border-color: rgba(56,189,248,0.4); animation-duration: 1s; }
+#orb-frame.sleeping .pulse-ring { opacity: 0; }
+
+@keyframes ringOut {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Status text */
+#kira-status {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-lo);
+  text-transform: uppercase;
+  transition: color 0.3s;
+  text-align: center;
+  min-height: 16px;
+}
+#kira-status.listening { color: #f472b6; animation: blinkText 1s infinite; }
+#kira-status.thinking  { color: #fcd34d; }
+#kira-status.speaking  { color: #7dd3fc; }
+#kira-status.awake     { color: #6ee7b7; }
+@keyframes blinkText { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+/* Transcript */
+#live-text {
+  font-size: 11px;
+  color: var(--text-mid);
+  font-style: italic;
+  min-height: 15px;
+  text-align: center;
+  padding: 0 20px;
+  transition: color 0.3s;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#live-text.active { color: #c4b5fd; }
+
+/* ── LANGUAGE STRIP ── */
+#lang-strip {
+  flex-shrink: 0;
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 8px 16px;
+  scrollbar-width: none;
+  background: linear-gradient(180deg, #0e0e1a 0%, #0c0c18 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+#lang-strip::-webkit-scrollbar { display: none; }
+
+.lpill {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: var(--mono);
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.15s;
+  /* Metal pill */
+  background: linear-gradient(145deg, #1e1e30 0%, #14141e 100%);
+  border: 1px solid #2a2a40;
+  color: var(--text-lo);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 1px 1px 3px rgba(0,0,0,0.5);
+}
+.lpill:active { transform: translateY(1px); }
+.lpill.active {
+  background: linear-gradient(145deg, #2d1a4a 0%, #1a0e30 100%);
+  border-color: #6b28a8;
+  color: #c084fc;
+  box-shadow:
+    inset 0 1px 0 rgba(192,132,252,0.15),
+    1px 1px 3px rgba(0,0,0,0.5),
+    0 0 8px rgba(107,40,168,0.3);
+}
+
+/* ── CHAT AREA ── */
+#chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  /* Subtle inner shadow to look like a recessed screen */
+  background: linear-gradient(180deg, #0c0c18 0%, #0a0a14 100%);
+  box-shadow: inset 0 4px 12px rgba(0,0,0,0.5);
+}
+#chat::-webkit-scrollbar { width: 2px; }
+#chat::-webkit-scrollbar-thumb { background: #2a2a40; border-radius: 1px; }
+
+/* ── WELCOME ── */
+#welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 10px 10px;
+  gap: 10px;
+}
+#welcome h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #c4b5fd;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+#welcome p {
+  font-size: 12px;
+  color: var(--text-lo);
+  line-height: 1.7;
+  max-width: 280px;
+  font-weight: 300;
+}
+.ww-codes {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.ww-code {
+  /* Engraved label look */
+  background: linear-gradient(145deg, #0e0e1a 0%, #141420 100%);
+  border: 1px solid #2a2a3e;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gold);
+  box-shadow:
+    inset 0 1px 3px rgba(0,0,0,0.5),
+    inset 0 -1px 0 rgba(255,255,255,0.04);
+  letter-spacing: 1px;
+}
+.sug-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 4px;
+}
+.sug {
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  cursor: pointer;
+  background: linear-gradient(145deg, #1a1a2c 0%, #12121e 100%);
+  border: 1px solid #252538;
+  color: var(--text-mid);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    2px 2px 5px rgba(0,0,0,0.4);
+  transition: all 0.15s;
+  letter-spacing: 0.5px;
+}
+.sug:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.6), 1px 1px 2px rgba(0,0,0,0.4);
+  background: linear-gradient(145deg, #12121e 0%, #1a1a2c 100%);
+}
+
+/* ── MESSAGES ── */
+.msg-row {
+  display: flex;
+  margin-bottom: 12px;
+  animation: msgIn 0.25s ease-out;
+}
+@keyframes msgIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.msg-row.user { justify-content: flex-end; }
+.msg-row.ai   { justify-content: flex-start; }
+
+.bubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  word-break: break-word;
+  border-radius: 14px;
+}
+/* User bubble — dark glass */
+.user .bubble {
+  background: linear-gradient(135deg, rgba(107,40,168,0.35) 0%, rgba(60,20,100,0.25) 100%);
+  border: 1px solid rgba(147,51,234,0.3);
+  border-bottom-right-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(192,132,252,0.1),
+    0 2px 8px rgba(0,0,0,0.4);
+  color: var(--text-hi);
+}
+/* AI bubble — frosted glass */
+.ai .bubble {
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-bottom-left-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 2px 8px rgba(0,0,0,0.4);
+  color: #d4d4e8;
+}
+.kira-dot {
+  width: 24px; height: 24px;
+  background: linear-gradient(135deg, #7c3aed, #4c1d95);
+  border-radius: 7px;
+  border: 1px solid #6d28d9;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  margin-right: 8px;
+  flex-shrink: 0;
+  align-self: flex-end;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.15),
+    0 2px 4px rgba(0,0,0,0.5),
+    0 0 8px rgba(124,58,237,0.3);
+}
+
+/* Typing indicator */
+#typing {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#typing.show { display: flex; }
+.dots {
+  display: flex; gap: 5px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 6px rgba(0,0,0,0.4);
+}
+.dots span {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #a855f7 0%, #7c3aed 100%);
+  opacity: 0.5;
+  animation: dotBounce 1.2s ease-in-out infinite;
+  box-shadow: 0 0 4px rgba(168,85,247,0.4);
+}
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotBounce { 0%,80%,100%{transform:scale(1);opacity:0.4} 40%{transform:scale(1.4);opacity:1} }
+
+/* ── BOTTOM CONTROL PANEL ── */
+#panel {
+  flex-shrink: 0;
+  /* Heavy machined metal panel */
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px, transparent 4px,
+      rgba(255,255,255,0.008) 4px, rgba(255,255,255,0.008) 5px
+    ),
+    linear-gradient(180deg, #1c1c2c 0%, #141420 40%, #0f0f1c 100%);
+  border-top: 1px solid #2a2a40;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    0 -4px 16px rgba(0,0,0,0.5);
+  padding: 10px 16px 22px;
+}
+
+/* Wake word indicator strip */
+#ww-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  height: 18px;
+}
+.ww-led {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #6ee7b7 0%, #059669 100%);
+  box-shadow:
+    inset 0 -1px 1px rgba(0,0,0,0.4),
+    0 0 6px rgba(110,231,183,0.6),
+    0 0 12px rgba(110,231,183,0.3);
+  animation: ledBlink 2.5s ease-in-out infinite;
+}
+@keyframes ledBlink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.ww-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-lo);
+  letter-spacing: 1.5px;
+}
+
+/* Text input — recessed panel */
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#txt-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  /* Recessed inset */
+  background: linear-gradient(180deg, #07070f 0%, #0a0a14 100%);
+  border: 1px solid #1a1a2c;
+  border-top-color: #0a0a14;
+  border-radius: 10px;
+  padding: 0 6px 0 14px;
+  box-shadow:
+    inset 0 2px 6px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(0,0,0,0.5),
+    0 1px 0 rgba(255,255,255,0.05);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#txt-wrap:focus-within {
+  border-color: #4a1a7a;
+  box-shadow:
+    inset 0 2px 6px rgba(0,0,0,0.7),
+    0 0 0 1px rgba(139,92,246,0.2),
+    0 0 12px rgba(139,92,246,0.1);
+}
+#txt-in {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-hi);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 300;
+  padding: 11px 0;
+  letter-spacing: 0.5px;
+  min-width: 0;
+}
+#txt-in::placeholder { color: var(--text-lo); }
+
+/* Send button */
+#send {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  /* Lit-up purple button */
+  background: linear-gradient(145deg, #7c3aed 0%, #4c1d95 50%, #2e1065 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(192,132,252,0.25),
+    inset 0 -1px 0 rgba(0,0,0,0.4),
+    2px 2px 6px rgba(0,0,0,0.6),
+    0 0 12px rgba(124,58,237,0.25);
+  color: #e9d5ff;
+  transition: all 0.12s;
+  flex-shrink: 0;
+}
+#send:active {
+  background: linear-gradient(145deg, #2e1065 0%, #4c1d95 50%, #7c3aed 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(0,0,0,0.7),
+    inset 0 -1px 0 rgba(192,132,252,0.1),
+    0 0 6px rgba(124,58,237,0.2);
+  transform: translateY(1px);
+}
+#send:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ── BIG MIC BUTTON — Physical clicky feel ── */
+#mic-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.side-btn {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, #1e1e30 0%, #12121c 100%);
+  border: 1px solid #2a2a3e;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    inset 0 -1px 0 rgba(0,0,0,0.4),
+    3px 3px 8px rgba(0,0,0,0.6),
+    -1px -1px 3px rgba(255,255,255,0.03);
+  color: var(--text-lo);
+  transition: all 0.12s;
+}
+.side-btn:active {
+  box-shadow: inset 0 3px 6px rgba(0,0,0,0.7), 1px 1px 3px rgba(0,0,0,0.5);
+  transform: translateY(1px);
+}
+.side-btn.on { color: #6ee7b7; border-color: #065f46; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 3px 3px 8px rgba(0,0,0,0.6), 0 0 8px rgba(16,185,129,0.2); }
+
+/* Main mic button */
+#mic-btn {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 26px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  transition: all 0.15s;
+  /* Big convex chrome button */
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255,255,255,0.2) 0%, transparent 50%),
+    linear-gradient(145deg, #2a2a44 0%, #18182a 40%, #0e0e1c 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,0.12),
+    inset 0 -3px 8px rgba(0,0,0,0.6),
+    0 0 0 3px #0a0a14,
+    0 0 0 5px #222236,
+    0 0 0 6px #0a0a14,
+    6px 6px 16px rgba(0,0,0,0.7),
+    -2px -2px 6px rgba(255,255,255,0.04),
+    0 0 20px rgba(155,77,202,0.1);
+  color: var(--text-mid);
+}
+#mic-btn::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: 12px;
+  width: 28px; height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.15) 0%, transparent 70%);
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+/* Pressed state */
+#mic-btn:active,
+#mic-btn.listening {
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255,255,255,0.08) 0%, transparent 50%),
+    linear-gradient(145deg, #0e0e1c 0%, #18182a 60%, #2a2a44 100%);
+  box-shadow:
+    inset 0 3px 10px rgba(0,0,0,0.8),
+    inset 0 -1px 0 rgba(255,255,255,0.05),
+    0 0 0 3px #0a0a14,
+    0 0 0 5px #222236,
+    0 0 0 6px #0a0a14,
+    3px 3px 8px rgba(0,0,0,0.6),
+    0 0 25px rgba(232,67,147,0.4);
+  transform: translateY(2px);
+  color: #f9a8d4;
+}
+#mic-btn.processing {
+  animation: procPulse 0.7s ease-in-out infinite;
+  color: var(--gold);
+}
+@keyframes procPulse {
+  0%,100%{box-shadow:inset 0 2px 4px rgba(255,255,255,0.12),inset 0 -3px 8px rgba(0,0,0,0.6),0 0 0 3px #0a0a14,0 0 0 5px #222236,0 0 0 6px #0a0a14,6px 6px 16px rgba(0,0,0,0.7),0 0 16px rgba(201,162,39,0.2)}
+  50%{box-shadow:inset 0 2px 4px rgba(255,255,255,0.12),inset 0 -3px 8px rgba(0,0,0,0.6),0 0 0 3px #0a0a14,0 0 0 5px #222236,0 0 0 6px #0a0a14,6px 6px 16px rgba(0,0,0,0.7),0 0 30px rgba(201,162,39,0.5)}
+}
+
+/* ── SETTINGS MODAL ── */
+#modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  align-items: flex-end;
+}
+#modal.open { display: flex; }
+.sheet {
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 22px 18px 36px;
+  animation: sheetUp 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  /* Heavy metal bottom sheet */
+  background:
+    repeating-linear-gradient(
+      92deg,
+      transparent 0px, transparent 3px,
+      rgba(255,255,255,0.009) 3px, rgba(255,255,255,0.009) 4px
+    ),
+    linear-gradient(180deg, #1c1c2c 0%, #141420 100%);
+  border: 1px solid #2a2a3e;
+  border-bottom: none;
+  border-radius: 20px 20px 0 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 -8px 24px rgba(0,0,0,0.7);
+}
+@keyframes sheetUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+.sh-handle { width:32px;height:3px;background:rgba(255,255,255,0.12);border-radius:2px;margin:0 auto 18px; }
+.sh-title {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+.sg { margin-bottom: 16px; }
+.slabel {
+  font-size: 10px;
+  color: var(--text-lo);
+  font-family: var(--mono);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+  display: block;
+}
+.sinput {
+  width: 100%;
+  background: linear-gradient(180deg, #07070f 0%, #0a0a14 100%);
+  border: 1px solid #1a1a2c;
+  border-top-color: #06060e;
+  border-radius: 9px;
+  color: var(--text-hi);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 300;
+  padding: 11px 13px;
+  outline: none;
+  transition: border-color 0.2s;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.04);
+}
+.sinput:focus { border-color: #4a1a7a; }
+.sinput::placeholder { color: var(--text-lo); }
+.shint { font-size: 11px; color: var(--text-lo); margin-top: 5px; line-height: 1.6; font-weight: 300; }
+.shint a { color: var(--gold); text-decoration: none; }
+.sbtn {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  color: #f0e0ff;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 2px;
+  padding: 14px;
+  cursor: pointer;
+  margin-top: 6px;
+  text-transform: uppercase;
+  /* Convex purple button */
+  background: linear-gradient(145deg, #7c3aed 0%, #5b21b6 50%, #3b0764 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.15),
+    inset 0 -2px 4px rgba(0,0,0,0.4),
+    3px 3px 8px rgba(0,0,0,0.6),
+    0 0 16px rgba(124,58,237,0.25);
+  transition: all 0.12s;
+}
+.sbtn:active {
+  background: linear-gradient(145deg, #3b0764 0%, #5b21b6 50%, #7c3aed 100%);
+  box-shadow: inset 0 3px 8px rgba(0,0,0,0.7), 0 0 8px rgba(124,58,237,0.2);
+  transform: translateY(1px);
+}
+
+/* ── TOAST ── */
+#toast {
+  position: fixed;
+  bottom: 90px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(145deg, #1e1e30, #14141e);
+  border: 1px solid #2a2a40;
+  border-radius: 100px;
+  padding: 9px 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text-mid);
+  z-index: 200;
+  opacity: 0; transition: opacity 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 4px 12px rgba(0,0,0,0.6),
+    0 0 20px rgba(124,58,237,0.1);
+}
+#toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="kira-logo">
+      <div class="kira-name">K I R A</div>
+      <div class="kira-sub">Personal AI • v2</div>
+    </div>
+    <div class="hdr-btns">
+      <button class="meta-btn" id="voice-btn" onclick="toggleVoice()" title="Voice">🔊</button>
+      <button class="meta-btn" onclick="clearChat()" title="Clear">🗑</button>
+      <button class="meta-btn" onclick="openSettings()" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <!-- ── KIRA FACE ── -->
+  <div id="kira-stage">
+    <div style="position:relative;display:flex;align-items:center;justify-content:center;">
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div id="orb-frame" class="idle">
+        <div id="orb">
+          <div id="orb-face">✦</div>
+        </div>
+      </div>
+    </div>
+    <div id="kira-status">WAITING...</div>
+    <div id="live-text"></div>
+  </div>
+
+  <!-- ── LANGUAGE PILLS ── -->
+  <div id="lang-strip"></div>
+
+  <!-- ── CHAT ── -->
+  <div id="chat">
+    <div id="welcome">
+      <h3>Namaste — Main KIRA Hoon</h3>
+      <p style="font-weight:300">Wake word se jagao ya mic dabao.<br>Sab languages mein baat karo.</p>
+      <div class="ww-codes">
+        <span class="ww-code">"KIRA"</span>
+        <span class="ww-code">"HEY KIRA"</span>
+        <span class="ww-code">"ऐ KIRA"</span>
+      </div>
+      <div class="sug-row">
+        <div class="sug" onclick="quickAsk('Aaj ka mausam kaisa hai Jaipur mein?')">🌤 Mausam</div>
+        <div class="sug" onclick="quickAsk('Mujhe ek funny Hindi joke sunao')">😄 Joke</div>
+        <div class="sug" onclick="quickAsk('Aaj ke liye mujhe motivate karo')">💪 Motivation</div>
+        <div class="sug" onclick="quickAsk('Tell me an interesting fact')">🌟 Fun Fact</div>
+        <div class="sug" onclick="quickAsk('Расскажи мне что-нибудь интересное')">🇷🇺 Russian</div>
+        <div class="sug" onclick="quickAsk('给我讲个有趣的故事')">🇨🇳 Chinese</div>
+      </div>
+    </div>
+    <div id="typing">
+      <div class="kira-dot">✦</div>
+      <div class="dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- ── CONTROL PANEL ── -->
+  <div id="panel">
+    <div id="ww-strip">
+      <div class="ww-led" id="ww-led"></div>
+      <span class="ww-label">LISTENING FOR "KIRA"</span>
+    </div>
+    <div class="input-row">
+      <div id="txt-wrap">
+        <input type="text" id="txt-in" placeholder="Type anything for KIRA..." autocomplete="off" onkeydown="handleKey(event)">
+        <button id="send" onclick="sendText()">➤</button>
+      </div>
+    </div>
+    <div id="mic-row">
+      <button class="side-btn on" id="voice-side" onclick="toggleVoice()" title="Voice on/off">🔊</button>
+      <button id="mic-btn" onclick="manualMic()" title="Push to talk">🎙</button>
+      <button class="side-btn" onclick="toggleSleep()" id="sleep-btn" title="Sleep">💤</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── SETTINGS MODAL ── -->
+<div id="modal" onclick="maybeClose(event)">
+  <div class="sheet">
+    <div class="sh-handle"></div>
+    <div class="sh-title">⚙ Config</div>
+    <div class="sg">
+      <label class="slabel">Gemini API Key *</label>
+      <input type="password" id="s-key" class="sinput" placeholder="AIzaSy...">
+      <p class="shint">Free key: <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com</a> → Get API Key</p>
+    </div>
+    <div class="sg">
+      <label class="slabel">Tumhara Naam</label>
+      <input type="text" id="s-name" class="sinput" placeholder="Rahul">
+    </div>
+    <div class="sg">
+      <label class="slabel">KIRA ki Personality</label>
+      <textarea id="s-persona" class="sinput" rows="3" placeholder="KIRA ek friendly aur smart AI hai..."></textarea>
+    </div>
+    <div class="sg">
+      <label class="slabel">Default Language</label>
+      <select id="s-lang" class="sinput"></select>
+    </div>
+    <button class="sbtn" onclick="saveSettings()">✦ Activate KIRA</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const LANGS = [
+  {code:'hi-IN',name:'Hindi',e:'🇮🇳'},{code:'en-IN',name:'English',e:'🇬🇧'},
+  {code:'pa-IN',name:'Punjabi',e:'🇮🇳'},{code:'ru-RU',name:'Russian',e:'🇷🇺'},
+  {code:'zh-CN',name:'Chinese',e:'🇨🇳'},{code:'fr-FR',name:'French',e:'🇫🇷'},
+  {code:'de-DE',name:'German',e:'🇩🇪'},{code:'ja-JP',name:'Japanese',e:'🇯🇵'},
+  {code:'ar-SA',name:'Arabic',e:'🇸🇦'},{code:'ko-KR',name:'Korean',e:'🇰🇷'},
+  {code:'es-ES',name:'Spanish',e:'🇪🇸'},{code:'it-IT',name:'Italian',e:'🇮🇹'},
+];
+const WAKE = ['kira','hey kira','hi kira','ai kira','ए kira','kira sun','ok kira','okay kira'];
+
+let C = { apiKey:'', name:'Yaar', lang:'hi-IN', voiceOn:true, persona:'' };
+let history=[], state='idle', rec=null, isWW=false, wakeLock=null, selVoice=null;
+
+function init() {
+  try { const s=localStorage.getItem('kira_v3'); if(s) C={...C,...JSON.parse(s)}; } catch(e){}
+  buildLangStrip(); buildLangSel();
+  speechSynthesis.addEventListener('voiceschanged', loadVoices);
+  loadVoices();
+  if (!C.apiKey) { setTimeout(()=>{ showToast('API KEY REQUIRED'); openSettings(); }, 900); }
+  else { startWW(); requestWakeLock(); }
+}
+
+function buildLangStrip() {
+  document.getElementById('lang-strip').innerHTML = LANGS.map(l=>
+    `<div class="lpill ${l.code===C.lang?'active':''}" onclick="switchLang('${l.code}')">${l.e} ${l.name}</div>`
+  ).join('');
+}
+function buildLangSel() {
+  document.getElementById('s-lang').innerHTML = LANGS.map(l=>
+    `<option value="${l.code}" ${l.code===C.lang?'selected':''}>${l.e} ${l.name}</option>`
+  ).join('');
+}
+function switchLang(code) {
+  C.lang=code; saveConf(); buildLangStrip(); loadVoices();
+  showToast(LANGS.find(l=>l.code===code)?.name?.toUpperCase());
+  if (state==='idle') { stopRec(); setTimeout(doWW, 300); }
+}
+
+/* ── WAKE WORD ── */
+function startWW() { setState('idle'); setWWLight(true); doWW(); }
+function doWW() {
+  if (state!=='idle') return;
+  const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
+  if (!SR) return;
+  stopRec();
+  rec = new SR();
+  rec.continuous=false; rec.interimResults=false; rec.maxAlternatives=3;
+  rec.lang = C.lang;
+  rec.onresult = e=>{
+    const t = Array.from(e.results[0]).map(r=>r.transcript.toLowerCase()).join(' ');
+    if (WAKE.some(w=>t.includes(w))) {
+      let clean=t; WAKE.forEach(w=>{clean=clean.replace(new RegExp(w,'gi'),'').trim();});
+      wakeUp(clean);
+    } else { setTimeout(doWW,200); }
+  };
+  rec.onerror = err=>{
+    if (err.error==='not-allowed') { showToast('MIC PERMISSION REQUIRED'); return; }
+    if (state==='idle') setTimeout(doWW,400);
+  };
+  rec.onend = ()=>{ if(state==='idle') setTimeout(doWW,250); };
+  isWW=true; try{rec.start();}catch(e){setTimeout(doWW,500);}
+}
+
+function wakeUp(extra) {
+  isWW=false;
+  showToast('✦ KIRA ACTIVE');
+  requestWakeLock();
+  if (extra && extra.length>2) { handleInput(extra); }
+  else {
+    setState('listening'); setWWLight(false); setLive('Sun rahi hoon...');
+    listenCmd();
+  }
+}
+
+function listenCmd() {
+  const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
+  if (!SR) return;
+  stopRec();
+  rec = new SR();
+  rec.continuous=false; rec.interimResults=true; rec.lang=C.lang;
+  rec.onresult = e=>{
+    const t=e.results[0][0].transcript, final=e.results[0].isFinal;
+    setLive(t);
+    if (final) { setLive(''); handleInput(t); }
+  };
+  rec.onerror = ()=>{ setLive(''); setState('idle'); setWWLight(true); setTimeout(doWW,300); };
+  rec.onend = ()=>{ if(state==='listening'){ setLive(''); setState('idle'); setWWLight(true); setTimeout(doWW,300); } };
+  try{rec.start();}catch(e){}
+}
+
+function stopRec() { isWW=false; if(rec){try{rec.abort();}catch(e){}} }
+
+function manualMic() {
+  if (!C.apiKey) { openSettings(); return; }
+  if (state==='speaking') { speechSynthesis.cancel(); reboot(); return; }
+  if (state==='listening') { stopRec(); setState('idle'); setWWLight(true); setTimeout(doWW,300); return; }
+  stopRec(); setState('listening'); setWWLight(false); setLive('Sun rahi hoon...');
+  listenCmd();
+}
+
+/* ── TEXT INPUT ── */
+function handleKey(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendText();} }
+function sendText() {
+  const v=document.getElementById('txt-in').value.trim();
+  if (!v) return;
+  if (!C.apiKey) { openSettings(); return; }
+  document.getElementById('txt-in').value='';
+  stopRec(); document.getElementById('welcome').style.display='none';
+  handleInput(v);
+}
+function quickAsk(q) { if(!C.apiKey){openSettings();return;} document.getElementById('welcome').style.display='none'; stopRec(); handleInput(q); }
+
+/* ── CORE ── */
+async function handleInput(text) {
+  if (!text||text.length<1) { reboot(); return; }
+  addMsg('user',text); setState('thinking'); showTyping(true);
+  document.getElementById('send').disabled=true;
+  document.getElementById('mic-btn').classList.add('processing');
+  const reply = await gemini(text);
+  showTyping(false);
+  document.getElementById('send').disabled=false;
+  document.getElementById('mic-btn').classList.remove('processing');
+  addMsg('ai',reply);
+  if (C.voiceOn) speak(reply,()=>reboot()); else reboot();
+}
+function reboot() { if(state!=='sleeping'){ setState('idle'); setWWLight(true); setTimeout(doWW,400); } }
+
+/* ── GEMINI ── */
+async function gemini(text) {
+  const sys = C.persona ||
+    `You are KIRA, a smart, warm and helpful personal AI assistant for ${C.name}.
+    Always detect and respond in the SAME language the user uses.
+    Hindi → Hindi. English → English. Russian → Russian. Chinese → Chinese. Punjabi → Punjabi. And so on.
+    Be concise, natural and friendly. Today: ${new Date().toLocaleDateString('en-IN',{dateStyle:'full'})}.`;
+  history.push({role:'user',parts:[{text}]});
+  if(history.length>20) history=history.slice(-20);
+  try {
+    const r = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${C.apiKey}`,
+      {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        system_instruction:{parts:[{text:sys}]},
+        contents:history,
+        generationConfig:{maxOutputTokens:350,temperature:0.85},
+        safetySettings:[
+          {category:"HARM_CATEGORY_HARASSMENT",threshold:"BLOCK_ONLY_HIGH"},
+          {category:"HARM_CATEGORY_HATE_SPEECH",threshold:"BLOCK_ONLY_HIGH"},
+          {category:"HARM_CATEGORY_SEXUALLY_EXPLICIT",threshold:"BLOCK_ONLY_HIGH"},
+          {category:"HARM_CATEGORY_DANGEROUS_CONTENT",threshold:"BLOCK_ONLY_HIGH"}
+        ]
+      })}
+    );
+    const d=await r.json();
+    if(d.error) throw new Error(d.error.message);
+    const reply=d.candidates?.[0]?.content?.parts?.[0]?.text||'Error. Retry.';
+    history.push({role:'model',parts:[{text:reply}]});
+    return reply;
+  } catch(e) {
+    history.pop();
+    if(e.message?.includes('API_KEY')||e.message?.includes('401')) return 'API key invalid. Please update in settings.';
+    if(e.message?.includes('429')) return 'Too many requests. Please wait a moment.';
+    return 'Connection error: '+e.message;
+  }
+}
+
+/* ── TTS ── */
+function loadVoices() {
+  const vs=speechSynthesis.getVoices(); if(!vs.length) return;
+  const lc=C.lang.split('-')[0];
+  const fem=['female','woman','girl','zira','samantha','karen','moira','tessa','fiona','veena','google hindi female','google uk english female'];
+  selVoice =
+    vs.find(v=>v.lang.startsWith(lc)&&fem.some(k=>v.name.toLowerCase().includes(k))) ||
+    vs.find(v=>v.lang.startsWith(lc)&&v.name.toLowerCase().includes('google')) ||
+    vs.find(v=>v.lang.startsWith(lc)) ||
+    vs.find(v=>v.lang.startsWith('en')&&fem.some(k=>v.name.toLowerCase().includes(k))) ||
+    vs[0] || null;
+}
+
+function speak(text, cb) {
+  if (!C.voiceOn) { cb&&cb(); return; }
+  speechSynthesis.cancel();
+  const clean=text.replace(/[*_#`~\[\]]/g,'').replace(/https?:\/\/\S+/g,'').replace(/\n+/g,' ').trim();
+  const u=new SpeechSynthesisUtterance(clean);
+  if (selVoice) u.voice=selVoice;
+  u.lang=C.lang; u.rate=0.94; u.pitch=1.2; u.volume=1;
+  setState('speaking');
+  u.onend=()=>{ setState('idle'); cb&&cb(); };
+  u.onerror=()=>{ setState('idle'); cb&&cb(); };
+  speechSynthesis.speak(u);
+}
+
+function toggleVoice() {
+  C.voiceOn=!C.voiceOn; saveConf();
+  const on=C.voiceOn;
+  document.getElementById('voice-btn').textContent=on?'🔊':'🔇';
+  document.getElementById('voice-side').textContent=on?'🔊':'🔇';
+  document.getElementById('voice-side').classList.toggle('on',on);
+  if(!on) speechSynthesis.cancel();
+  showToast(on?'VOICE ON':'VOICE OFF');
+}
+
+/* ── STATE ── */
+function setState(s) {
+  state=s;
+  const orb=document.getElementById('orb-frame');
+  orb.className=s;
+  // Also update pulse rings parent
+  const rings=document.querySelectorAll('.pulse-ring');
+  rings.forEach(r=>r.style.borderColor=(
+    s==='listening'?'rgba(232,67,147,0.4)':
+    s==='speaking'?'rgba(56,189,248,0.4)':'rgba(155,77,202,0.3)'
+  ));
+  const mic=document.getElementById('mic-btn');
+  mic.classList.toggle('listening',s==='listening');
+  const statusMap={idle:'WAITING...',listening:'LISTENING...',thinking:'THINKING...',speaking:'SPEAKING...',sleeping:'SLEEPING'};
+  const statusEl=document.getElementById('kira-status');
+  statusEl.textContent=statusMap[s]||'';
+  statusEl.className=s;
+}
+function setWWLight(on) {
+  document.getElementById('ww-led').style.opacity=on?'1':'0.2';
+  document.getElementById('ww-strip').style.opacity=on?'1':'0.4';
+}
+function setLive(t) {
+  const el=document.getElementById('live-text');
+  el.textContent=t; el.classList.toggle('active',!!t);
+}
+function showTyping(s) {
+  document.getElementById('typing').classList.toggle('show',s);
+  if(s) document.getElementById('chat').scrollTop=99999;
+}
+function addMsg(role,text) {
+  const chat=document.getElementById('chat'), typing=document.getElementById('typing');
+  const row=document.createElement('div');
+  row.className=`msg-row ${role}`;
+  const safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+  row.innerHTML=role==='ai'?`<div class="kira-dot">✦</div><div class="bubble">${safe}</div>`:`<div class="bubble">${safe}</div>`;
+  chat.insertBefore(row,typing);
+  chat.scrollTop=99999;
+}
+function clearChat() {
+  history=[];
+  document.querySelectorAll('.msg-row').forEach(m=>m.remove());
+  document.getElementById('welcome').style.display='';
+  showToast('CHAT CLEARED');
+}
+function toggleSleep() {
+  const btn=document.getElementById('sleep-btn');
+  if(state==='sleeping') {
+    btn.textContent='💤'; startWW(); requestWakeLock(); showToast('KIRA ACTIVE');
+  } else {
+    speechSynthesis.cancel(); stopRec(); setState('sleeping');
+    setWWLight(false); btn.textContent='▶'; if(wakeLock){wakeLock.release();wakeLock=null;}
+    showToast('KIRA SLEEPING');
+  }
+}
+
+/* ── SETTINGS ── */
+function openSettings() {
+  document.getElementById('s-key').value=C.apiKey||'';
+  document.getElementById('s-name').value=C.name||'';
+  document.getElementById('s-persona').value=C.persona||'';
+  document.getElementById('s-lang').value=C.lang;
+  document.getElementById('modal').classList.add('open');
+}
+function maybeClose(e) { if(e.target===document.getElementById('modal')) document.getElementById('modal').classList.remove('open'); }
+function saveSettings() {
+  C.apiKey=document.getElementById('s-key').value.trim();
+  C.name=document.getElementById('s-name').value.trim()||'Yaar';
+  C.persona=document.getElementById('s-persona').value.trim();
+  C.lang=document.getElementById('s-lang').value;
+  saveConf();
+  document.getElementById('modal').classList.remove('open');
+  buildLangStrip(); buildLangSel(); loadVoices();
+  showToast('KIRA CONFIGURED');
+  if(C.apiKey){ if(state==='sleeping') toggleSleep(); else { stopRec(); startWW(); requestWakeLock(); } }
+}
+function saveConf() { localStorage.setItem('kira_v3',JSON.stringify(C)); }
+
+/* ── WAKE LOCK ── */
+async function requestWakeLock() {
+  try { if(navigator.wakeLock&&!wakeLock){ wakeLock=await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release',()=>{wakeLock=null;}); } } catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') requestWakeLock(); });
+
+/* ── TOAST ── */
+function showToast(msg,ms=2200) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),ms);
+}
+
+/* ── KEYBOARD ── */
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){
+    e.preventDefault(); manualMic();
+  }
+});
+
+init();
+</script>
+</body>
+</html>
