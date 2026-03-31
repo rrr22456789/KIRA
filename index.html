@@ -3,1269 +3,519 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#1a1a2e">
+<meta name="theme-color" content="#f0ede8">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="KIRA AI">
-<title>KIRA — Personal AI Assistant</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="KIRA">
+<title>KIRA — Personal AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* ═══════════════════════════════════════
-   SKEUOMORPHIC DESIGN SYSTEM
-   Dark brushed metal + glass + leather
-═══════════════════════════════════════ */
 :root {
-  --metal-dark: #0f0f14;
-  --metal-mid: #1c1c28;
-  --metal-light: #2a2a3e;
-  --metal-shine: #3d3d58;
-  --chrome: #8888aa;
-  --chrome-hi: #c8c8e0;
-  --chrome-lo: #44445a;
-  --gold: #c9a227;
-  --gold-hi: #f0d060;
-  --gold-lo: #8a6a10;
-  --purple-gem: #9b4dca;
-  --purple-glow: rgba(155,77,202,0.4);
-  --pink-gem: #e84393;
-  --pink-glow: rgba(232,67,147,0.3);
-  --glass-bg: rgba(255,255,255,0.04);
-  --glass-border: rgba(255,255,255,0.1);
-  --text-hi: #e8e8f8;
-  --text-mid: #9090b8;
-  --text-lo: #404060;
-  --red-btn: #cc3333;
-  --green-btn: #33aa55;
-  --font: 'Josefin Sans', sans-serif;
-  --mono: 'Share Tech Mono', monospace;
+  --cream:#f5f2ed;--cream2:#ede9e2;--cream3:#e4dfd7;--white:#faf9f7;
+  --sd:rgba(160,145,120,0.35);--sm:rgba(180,165,140,0.2);--sl:rgba(255,255,255,0.95);
+  --gold:#b8966e;--goldl:#d4b896;--goldd:#8a6a44;
+  --ink:#2a2420;--ink2:#6b5d50;--ink3:#a89880;--ink4:#c8bfb0;
+  --vio:#7c5cbf;--viol:#a080d8;
+  --bdr:rgba(160,145,120,0.2);--bdhi:rgba(255,255,255,0.9);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',sans-serif;
 }
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;width:100%;position:fixed;overflow:hidden;font-family:var(--sans);color:var(--ink);
+  background:radial-gradient(ellipse at 30% 0%,rgba(255,255,255,0.8) 0%,transparent 60%),
+    radial-gradient(ellipse at 80% 100%,rgba(210,195,170,0.3) 0%,transparent 50%),
+    linear-gradient(160deg,#f8f5f0 0%,#ede9e2 50%,#e8e2d8 100%)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,rgba(160,145,120,0.025) 3px,rgba(160,145,120,0.025) 4px),
+    repeating-linear-gradient(90deg,transparent 0px,transparent 3px,rgba(160,145,120,0.015) 3px,rgba(160,145,120,0.015) 4px)}
+#app{display:flex;flex-direction:column;height:100%;max-width:480px;margin:0 auto;position:relative;z-index:1}
 
-* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-html, body {
-  height: 100%; width: 100%;
-  background: var(--metal-dark);
-  color: var(--text-hi);
-  font-family: var(--font);
-  overflow: hidden;
-  position: fixed;
-  /* Brushed metal texture via repeating gradient */
-  background-image:
-    repeating-linear-gradient(
-      92deg,
-      transparent 0px, transparent 2px,
-      rgba(255,255,255,0.012) 2px, rgba(255,255,255,0.012) 3px
-    ),
-    linear-gradient(180deg, #12121c 0%, #0a0a14 100%);
-}
+/* HEADER */
+header{flex-shrink:0;padding:16px 20px 14px;display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(180deg,rgba(250,249,247,0.95) 0%,rgba(240,237,232,0.8) 100%);
+  border-bottom:1px solid var(--bdr);
+  box-shadow:inset 0 1px 0 var(--bdhi),0 2px 12px var(--sm);backdrop-filter:blur(20px)}
+.lw{display:flex;flex-direction:column}
+.ln{font-family:var(--serif);font-size:26px;font-weight:300;letter-spacing:10px;
+  background:linear-gradient(135deg,var(--goldd) 0%,var(--gold) 40%,var(--goldl) 60%,var(--goldd) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 1px 1px rgba(120,90,50,0.15));line-height:1}
+.ll{width:100%;height:0.5px;background:linear-gradient(90deg,transparent,var(--goldl),transparent);margin:3px 0 2px}
+.ls{font-size:8px;letter-spacing:4px;color:var(--ink3);font-weight:400;text-transform:uppercase}
+.hbs{display:flex;gap:8px}
+.hb{width:34px;height:34px;border-radius:10px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;
+  background:linear-gradient(145deg,var(--white) 0%,var(--cream2) 100%);
+  box-shadow:inset 0 1px 0 var(--bdhi),inset 0 -1px 0 rgba(160,145,120,0.15),3px 3px 8px var(--sd),-1px -1px 4px var(--sl)}
+.hb:active{background:linear-gradient(145deg,var(--cream3) 0%,var(--cream2) 100%);
+  box-shadow:inset 0 2px 5px rgba(160,145,120,0.25),1px 1px 3px var(--sd);transform:translateY(1px)}
+.hb svg{width:16px;height:16px;stroke:var(--ink2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
-/* ── MAIN LAYOUT ── */
-#app {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  max-width: 480px;
-  margin: 0 auto;
-  position: relative;
-}
+/* STAGE */
+#stage{flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding:22px 0 14px;gap:12px;
+  background:linear-gradient(180deg,rgba(240,237,232,0.6) 0%,transparent 100%);border-bottom:1px solid var(--bdr)}
+#ow{position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center}
+#or{position:absolute;inset:0;border-radius:50%;
+  background:linear-gradient(145deg,var(--white) 0%,var(--cream3) 100%);
+  box-shadow:inset 0 2px 4px rgba(160,145,120,0.25),inset 0 -2px 4px var(--bdhi),8px 8px 20px var(--sd),-4px -4px 12px var(--sl),0 0 0 1px var(--bdr)}
+#oc{position:relative;z-index:2;width:88px;height:88px;border-radius:50%;overflow:hidden;
+  background:linear-gradient(145deg,#f0ede8 0%,#ddd8d0 100%);
+  box-shadow:inset 0 3px 8px rgba(160,145,120,0.3),inset 0 -2px 6px var(--bdhi),0 2px 8px var(--sd);transition:box-shadow .4s}
+#oc.listening{box-shadow:inset 0 3px 8px rgba(160,145,120,0.3),inset 0 -2px 6px var(--bdhi),0 0 24px rgba(217,70,239,0.2),0 2px 8px var(--sd)}
+#oc.thinking{box-shadow:inset 0 3px 8px rgba(160,145,120,0.3),inset 0 -2px 6px var(--bdhi),0 0 24px rgba(184,150,110,0.3),0 2px 8px var(--sd)}
+#oc.speaking{box-shadow:inset 0 3px 8px rgba(160,145,120,0.3),inset 0 -2px 6px var(--bdhi),0 0 28px rgba(124,92,191,0.25),0 2px 8px var(--sd)}
+canvas#wv{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+#oi{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#oi svg{width:28px;height:28px}
+.pr{position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(184,150,110,0.2);animation:pr 3s ease-out infinite;pointer-events:none}
+.pr:nth-child(2){animation-delay:1s;inset:-10px}
+.pr:nth-child(3){animation-delay:2s;inset:-16px}
+@keyframes pr{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+#ks{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ink3);font-weight:400;transition:color .3s;min-height:14px;text-align:center}
+#ks.listening{color:#9c4dc4;animation:fo 1s ease-in-out infinite}
+#ks.thinking{color:var(--goldd)}
+#ks.speaking{color:var(--vio)}
+@keyframes fo{0%,100%{opacity:1}50%{opacity:.4}}
+#lt{font-size:11px;color:var(--ink3);font-style:italic;text-align:center;min-height:15px;max-width:300px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 20px;transition:color .3s}
+#lt.active{color:var(--vio)}
 
-/* ── HEADER — Engraved metal plate ── */
-header {
-  flex-shrink: 0;
-  background: linear-gradient(180deg, #232338 0%, #191928 40%, #141420 100%);
-  border-bottom: 1px solid #0a0a14;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.08),
-    0 2px 8px rgba(0,0,0,0.6);
-  padding: 12px 18px 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+/* LANG */
+#ls{flex-shrink:0;display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none;
+  border-bottom:1px solid var(--bdr);background:linear-gradient(180deg,rgba(245,242,237,0.8) 0%,transparent 100%)}
+#ls::-webkit-scrollbar{display:none}
+.lp{flex-shrink:0;padding:5px 12px;border-radius:100px;font-size:11px;font-weight:400;letter-spacing:.5px;cursor:pointer;transition:all .15s;
+  background:linear-gradient(145deg,var(--white) 0%,var(--cream2) 100%);border:1px solid var(--bdr);color:var(--ink3);
+  box-shadow:inset 0 1px 0 var(--bdhi),2px 2px 5px var(--sm),-1px -1px 3px var(--sl)}
+.lp:active{transform:translateY(1px);box-shadow:inset 0 2px 4px var(--sm),1px 1px 2px var(--sm)}
+.lp.on{background:linear-gradient(145deg,#f0eaf8 0%,#e4d8f4 100%);border-color:rgba(124,92,191,.3);color:var(--vio);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),2px 2px 5px var(--sm),0 0 10px rgba(124,92,191,.1)}
 
-.kira-logo {
-  display: flex;
-  flex-direction: column;
-}
-.kira-name {
-  font-family: var(--mono);
-  font-size: 22px;
-  font-weight: 400;
-  letter-spacing: 6px;
-  /* Engraved gold text effect */
-  background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 50%, var(--gold-lo) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: none;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8));
-}
-.kira-sub {
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: var(--text-lo);
-  font-family: var(--mono);
-  margin-top: 1px;
-}
-.hdr-btns {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
+/* CHAT */
+#chat{flex:1;overflow-y:auto;padding:14px 16px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+#chat::-webkit-scrollbar{width:2px}
+#chat::-webkit-scrollbar-thumb{background:var(--ink4);border-radius:1px}
+#wl{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 10px 10px;gap:10px}
+#wl h3{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--ink);letter-spacing:1px}
+#wl p{font-size:12px;color:var(--ink3);line-height:1.8;max-width:280px;font-weight:300}
+.wts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.wt{padding:4px 12px;border-radius:100px;font-size:11px;letter-spacing:.5px;color:var(--goldd);
+  background:linear-gradient(145deg,#fdf8f0,#f5ede0);border:1px solid rgba(184,150,110,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),1px 1px 4px var(--sm)}
+.sgs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px}
+.sg{padding:7px 13px;border-radius:10px;font-size:11px;cursor:pointer;color:var(--ink2);font-weight:300;
+  background:linear-gradient(145deg,var(--white) 0%,var(--cream2) 100%);border:1px solid var(--bdr);
+  box-shadow:inset 0 1px 0 var(--bdhi),2px 2px 6px var(--sm),-1px -1px 3px var(--sl);transition:all .15s}
+.sg:active{transform:translateY(1px);box-shadow:inset 0 2px 4px var(--sm)}
+.mr{display:flex;margin-bottom:12px;animation:mi .25s ease-out}
+@keyframes mi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.mr.u{justify-content:flex-end}
+.mr.a{justify-content:flex-start;align-items:flex-end;gap:8px}
+.bbl{max-width:80%;padding:10px 14px;font-size:13px;line-height:1.7;word-break:break-word;font-weight:300}
+.u .bbl{border-radius:16px 16px 4px 16px;background:linear-gradient(145deg,#ede5f8 0%,#e0d4f0 100%);
+  border:1px solid rgba(124,92,191,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),3px 3px 10px var(--sm);color:var(--ink)}
+.a .bbl{border-radius:16px 16px 16px 4px;background:linear-gradient(145deg,var(--white) 0%,var(--cream2) 100%);
+  border:1px solid var(--bdr);box-shadow:inset 0 1px 0 var(--bdhi),3px 3px 10px var(--sm);color:var(--ink)}
+.av{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:linear-gradient(145deg,#ede5f8 0%,#d4c4f0 100%);
+  border:1px solid rgba(124,92,191,.2);display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),2px 2px 5px var(--sm)}
+.av svg{width:13px;height:13px;stroke:var(--vio);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#typ{display:none;align-items:flex-end;gap:8px;margin-bottom:12px}
+#typ.sh{display:flex}
+.dts{display:flex;gap:5px;padding:10px 14px;background:linear-gradient(145deg,var(--white) 0%,var(--cream2) 100%);
+  border:1px solid var(--bdr);border-radius:16px 16px 16px 4px;box-shadow:inset 0 1px 0 var(--bdhi),3px 3px 10px var(--sm)}
+.dts span{width:6px;height:6px;border-radius:50%;background:var(--ink4);animation:db 1.2s ease-in-out infinite}
+.dts span:nth-child(2){animation-delay:.2s}
+.dts span:nth-child(3){animation-delay:.4s}
+@keyframes db{0%,80%,100%{transform:scale(1);opacity:.4}40%{transform:scale(1.4);opacity:1;background:var(--vio)}}
 
-/* Small metal toggle buttons */
-.meta-btn {
-  width: 32px; height: 32px;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  font-size: 14px;
-  display: flex; align-items: center; justify-content: center;
-  /* Convex metal surface */
-  background: linear-gradient(145deg, #2e2e48 0%, #1a1a2c 50%, #111120 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.1),
-    inset 0 -1px 0 rgba(0,0,0,0.4),
-    2px 2px 5px rgba(0,0,0,0.5),
-    -1px -1px 3px rgba(255,255,255,0.04);
-  color: var(--text-mid);
-  transition: all 0.12s;
-}
-.meta-btn:active {
-  background: linear-gradient(145deg, #111120 0%, #1a1a2c 50%, #2e2e48 100%);
-  box-shadow:
-    inset 0 2px 4px rgba(0,0,0,0.6),
-    inset 0 -1px 0 rgba(255,255,255,0.05),
-    1px 1px 2px rgba(0,0,0,0.4);
-  transform: translateY(1px);
-}
+/* PANEL */
+#pnl{flex-shrink:0;padding:10px 18px 24px;
+  background:linear-gradient(180deg,rgba(240,237,232,0.9) 0%,var(--cream2) 100%);
+  border-top:1px solid var(--bdr);box-shadow:inset 0 1px 0 var(--bdhi),0 -4px 16px var(--sm)}
+#wwr{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;height:16px}
+.wled{width:6px;height:6px;border-radius:50%;
+  background:radial-gradient(circle,#7cd4a0 0%,#059669 100%);
+  box-shadow:0 0 5px rgba(5,150,105,.5),0 0 10px rgba(5,150,105,.2);animation:lp 2.5s ease-in-out infinite}
+@keyframes lp{0%,100%{opacity:1}50%{opacity:.3}}
+.wlbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);font-weight:400}
+.ir{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+#tw{flex:1;display:flex;align-items:center;border-radius:12px;padding:0 6px 0 14px;
+  background:linear-gradient(180deg,var(--cream3) 0%,var(--cream2) 100%);
+  border:1px solid rgba(160,145,120,.25);border-top-color:rgba(160,145,120,.35);
+  box-shadow:inset 0 2px 6px rgba(160,145,120,.2),0 1px 0 var(--bdhi);transition:box-shadow .2s}
+#tw:focus-within{box-shadow:inset 0 2px 6px rgba(160,145,120,.2),0 0 0 2px rgba(124,92,191,.12),0 1px 0 var(--bdhi)}
+#ti{flex:1;background:none;border:none;outline:none;color:var(--ink);font-family:var(--sans);font-size:13px;font-weight:300;padding:11px 0;min-width:0;letter-spacing:.3px}
+#ti::placeholder{color:var(--ink4)}
+#snd{width:34px;height:34px;flex-shrink:0;border-radius:10px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#9870d0 0%,#7c5cbf 50%,#6040a0 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.15),3px 3px 8px var(--sd),0 0 12px rgba(124,92,191,.15);transition:all .12s}
+#snd:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.25),1px 1px 4px var(--sd)}
+#snd:disabled{opacity:.35;cursor:not-allowed}
+#snd svg{width:14px;height:14px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#br{display:flex;align-items:center;justify-content:center;gap:20px}
+.sb{width:44px;height:44px;border-radius:12px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;
+  background:linear-gradient(145deg,var(--white) 0%,var(--cream2) 100%);
+  box-shadow:inset 0 1px 0 var(--bdhi),inset 0 -1px 0 rgba(160,145,120,.15),4px 4px 10px var(--sd),-2px -2px 6px var(--sl)}
+.sb:active{box-shadow:inset 0 2px 6px rgba(160,145,120,.25),1px 1px 3px var(--sd);transform:translateY(1px)}
+.sb svg{width:18px;height:18px;stroke:var(--ink2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.sb.on svg{stroke:var(--vio)}
+#mb{width:72px;height:72px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;transition:all .15s;
+  background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.6) 0%,transparent 45%),linear-gradient(145deg,var(--white) 0%,#e8e3da 40%,var(--cream3) 100%);
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.9),inset 0 -2px 6px rgba(160,145,120,.2),0 0 0 2px var(--cream3),0 0 0 3px var(--bdr),8px 8px 20px var(--sd),-4px -4px 12px var(--sl)}
+#mb::before{content:'';position:absolute;top:8px;left:12px;width:28px;height:20px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,255,255,.6) 0%,transparent 70%);transform:rotate(-15deg);pointer-events:none}
+#mb:active,#mb.on{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.2) 0%,transparent 45%),linear-gradient(145deg,var(--cream3) 0%,var(--cream2) 40%,var(--white) 100%);
+  box-shadow:inset 0 3px 10px rgba(160,145,120,.3),inset 0 -1px 0 rgba(255,255,255,.5),0 0 0 2px var(--cream3),0 0 0 3px var(--bdr),4px 4px 10px var(--sd),0 0 20px rgba(124,92,191,.15);transform:translateY(2px)}
+#mb svg{width:26px;height:26px;stroke:var(--ink2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+#mb.on svg{stroke:var(--vio)}
+#mb.proc svg{stroke:var(--gold);animation:pa 1s ease-in-out infinite}
+@keyframes pa{0%,100%{opacity:1}50%{opacity:.4}}
 
-/* ── KIRA FACE SECTION ── */
-#kira-stage {
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 18px 0 10px;
-  background: linear-gradient(180deg, #141420 0%, #0e0e1a 100%);
-  border-bottom: 1px solid #0a0a12;
-  box-shadow: inset 0 -8px 20px rgba(0,0,0,0.4);
-  gap: 10px;
-}
-
-/* Circular orb — gemstone effect */
-#orb-frame {
-  width: 108px; height: 108px;
-  border-radius: 50%;
-  position: relative;
-  /* Bezel ring */
-  background: linear-gradient(135deg, #3a3a58 0%, #1a1a28 40%, #0e0e1a 100%);
-  box-shadow:
-    0 0 0 3px #0a0a14,
-    0 0 0 5px #2a2a40,
-    0 0 0 6px #111120,
-    0 8px 24px rgba(0,0,0,0.8),
-    0 0 40px rgba(155,77,202,0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: box-shadow 0.4s;
-}
-#orb-frame::before {
-  content:'';
-  position:absolute;
-  inset:3px;
-  border-radius:50%;
-  background: linear-gradient(135deg, #2a2a44 0%, #111122 100%);
-  z-index:0;
-}
-
-#orb {
-  width: 88px; height: 88px;
-  border-radius: 50%;
-  position: relative;
-  z-index: 2;
-  overflow: hidden;
-  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  /* Idle: purple gem */
-  background:
-    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.25) 0%, transparent 40%),
-    radial-gradient(circle at 70% 75%, rgba(0,0,0,0.4) 0%, transparent 50%),
-    radial-gradient(circle at 50% 50%, #9b4dca 0%, #5b1d8a 50%, #2a0a40 100%);
-  box-shadow:
-    inset 0 4px 12px rgba(255,255,255,0.15),
-    inset 0 -4px 12px rgba(0,0,0,0.5),
-    0 0 20px rgba(155,77,202,0.3);
-}
-/* Orb highlight (glass lens effect) */
-#orb::after {
-  content:'';
-  position:absolute;
-  top: 8px; left: 12px;
-  width: 32px; height: 24px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(255,255,255,0.35) 0%, transparent 70%);
-  transform: rotate(-20deg);
-}
-
-/* Orb states */
-#orb-frame.listening #orb {
-  background:
-    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.3) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, #e84393 0%, #a01060 50%, #400020 100%);
-  box-shadow:
-    inset 0 4px 12px rgba(255,255,255,0.2),
-    inset 0 -4px 12px rgba(0,0,0,0.5),
-    0 0 30px rgba(232,67,147,0.5);
-  animation: orbPulse 0.7s ease-in-out infinite;
-}
-#orb-frame.thinking #orb {
-  background:
-    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.3) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, #f59e0b 0%, #b45309 50%, #451a03 100%);
-  box-shadow:
-    inset 0 4px 12px rgba(255,255,255,0.15),
-    inset 0 -4px 12px rgba(0,0,0,0.5),
-    0 0 30px rgba(245,158,11,0.4);
-  animation: orbThink 1.2s linear infinite;
-}
-#orb-frame.speaking #orb {
-  background:
-    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.3) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, #38bdf8 0%, #0369a1 50%, #082f49 100%);
-  box-shadow:
-    inset 0 4px 12px rgba(255,255,255,0.2),
-    inset 0 -4px 12px rgba(0,0,0,0.5),
-    0 0 30px rgba(56,189,248,0.5);
-  animation: orbSpeak 0.5s ease-in-out infinite;
-}
-#orb-frame.sleeping #orb {
-  background:
-    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.05) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, #2a2a3e 0%, #141420 100%);
-  box-shadow: inset 0 4px 12px rgba(0,0,0,0.5), 0 0 8px rgba(0,0,0,0.5);
-  opacity: 0.6;
-}
-
-@keyframes orbPulse {
-  0%,100%{transform:scale(1)} 50%{transform:scale(1.06)}
-}
-@keyframes orbThink {
-  0%{filter:hue-rotate(0deg)} 100%{filter:hue-rotate(360deg)}
-}
-@keyframes orbSpeak {
-  0%,100%{transform:scale(1)} 50%{transform:scale(1.04)}
-}
-
-/* Orb face icon */
-#orb-face {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32px;
-  pointer-events: none;
-}
-
-/* Ring animations */
-.pulse-ring {
-  position: absolute;
-  width: 108px; height: 108px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(155,77,202,0.3);
-  animation: ringOut 2.5s ease-out infinite;
-  pointer-events: none;
-}
-.pulse-ring:nth-child(2) { animation-delay: 0.8s; }
-.pulse-ring:nth-child(3) { animation-delay: 1.6s; }
-#orb-frame.listening .pulse-ring { border-color: rgba(232,67,147,0.4); animation-duration: 0.8s; }
-#orb-frame.speaking .pulse-ring { border-color: rgba(56,189,248,0.4); animation-duration: 1s; }
-#orb-frame.sleeping .pulse-ring { opacity: 0; }
-
-@keyframes ringOut {
-  0% { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(1.6); opacity: 0; }
-}
-
-/* Status text */
-#kira-status {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: var(--text-lo);
-  text-transform: uppercase;
-  transition: color 0.3s;
-  text-align: center;
-  min-height: 16px;
-}
-#kira-status.listening { color: #f472b6; animation: blinkText 1s infinite; }
-#kira-status.thinking  { color: #fcd34d; }
-#kira-status.speaking  { color: #7dd3fc; }
-#kira-status.awake     { color: #6ee7b7; }
-@keyframes blinkText { 0%,100%{opacity:1} 50%{opacity:0.4} }
-
-/* Transcript */
-#live-text {
-  font-size: 11px;
-  color: var(--text-mid);
-  font-style: italic;
-  min-height: 15px;
-  text-align: center;
-  padding: 0 20px;
-  transition: color 0.3s;
-  max-width: 320px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-#live-text.active { color: #c4b5fd; }
-
-/* ── LANGUAGE STRIP ── */
-#lang-strip {
-  flex-shrink: 0;
-  display: flex;
-  gap: 5px;
-  overflow-x: auto;
-  padding: 8px 16px;
-  scrollbar-width: none;
-  background: linear-gradient(180deg, #0e0e1a 0%, #0c0c18 100%);
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-}
-#lang-strip::-webkit-scrollbar { display: none; }
-
-.lpill {
-  flex-shrink: 0;
-  padding: 5px 11px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-family: var(--mono);
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: all 0.15s;
-  /* Metal pill */
-  background: linear-gradient(145deg, #1e1e30 0%, #14141e 100%);
-  border: 1px solid #2a2a40;
-  color: var(--text-lo);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 1px 1px 3px rgba(0,0,0,0.5);
-}
-.lpill:active { transform: translateY(1px); }
-.lpill.active {
-  background: linear-gradient(145deg, #2d1a4a 0%, #1a0e30 100%);
-  border-color: #6b28a8;
-  color: #c084fc;
-  box-shadow:
-    inset 0 1px 0 rgba(192,132,252,0.15),
-    1px 1px 3px rgba(0,0,0,0.5),
-    0 0 8px rgba(107,40,168,0.3);
-}
-
-/* ── CHAT AREA ── */
-#chat {
-  flex: 1;
-  overflow-y: auto;
-  padding: 14px 16px;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  /* Subtle inner shadow to look like a recessed screen */
-  background: linear-gradient(180deg, #0c0c18 0%, #0a0a14 100%);
-  box-shadow: inset 0 4px 12px rgba(0,0,0,0.5);
-}
-#chat::-webkit-scrollbar { width: 2px; }
-#chat::-webkit-scrollbar-thumb { background: #2a2a40; border-radius: 1px; }
-
-/* ── WELCOME ── */
-#welcome {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 16px 10px 10px;
-  gap: 10px;
-}
-#welcome h3 {
-  font-size: 13px;
-  font-weight: 600;
-  color: #c4b5fd;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-#welcome p {
-  font-size: 12px;
-  color: var(--text-lo);
-  line-height: 1.7;
-  max-width: 280px;
-  font-weight: 300;
-}
-.ww-codes {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.ww-code {
-  /* Engraved label look */
-  background: linear-gradient(145deg, #0e0e1a 0%, #141420 100%);
-  border: 1px solid #2a2a3e;
-  border-radius: 6px;
-  padding: 5px 10px;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--gold);
-  box-shadow:
-    inset 0 1px 3px rgba(0,0,0,0.5),
-    inset 0 -1px 0 rgba(255,255,255,0.04);
-  letter-spacing: 1px;
-}
-.sug-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  justify-content: center;
-  margin-top: 4px;
-}
-.sug {
-  padding: 7px 12px;
-  border-radius: 8px;
-  font-size: 11px;
-  cursor: pointer;
-  background: linear-gradient(145deg, #1a1a2c 0%, #12121e 100%);
-  border: 1px solid #252538;
-  color: var(--text-mid);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.04),
-    2px 2px 5px rgba(0,0,0,0.4);
-  transition: all 0.15s;
-  letter-spacing: 0.5px;
-}
-.sug:active {
-  transform: translateY(1px);
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.6), 1px 1px 2px rgba(0,0,0,0.4);
-  background: linear-gradient(145deg, #12121e 0%, #1a1a2c 100%);
-}
-
-/* ── MESSAGES ── */
-.msg-row {
-  display: flex;
-  margin-bottom: 12px;
-  animation: msgIn 0.25s ease-out;
-}
-@keyframes msgIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-.msg-row.user { justify-content: flex-end; }
-.msg-row.ai   { justify-content: flex-start; }
-
-.bubble {
-  max-width: 80%;
-  padding: 10px 14px;
-  font-size: 13px;
-  line-height: 1.65;
-  word-break: break-word;
-  border-radius: 14px;
-}
-/* User bubble — dark glass */
-.user .bubble {
-  background: linear-gradient(135deg, rgba(107,40,168,0.35) 0%, rgba(60,20,100,0.25) 100%);
-  border: 1px solid rgba(147,51,234,0.3);
-  border-bottom-right-radius: 4px;
-  box-shadow:
-    inset 0 1px 0 rgba(192,132,252,0.1),
-    0 2px 8px rgba(0,0,0,0.4);
-  color: var(--text-hi);
-}
-/* AI bubble — frosted glass */
-.ai .bubble {
-  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-bottom-left-radius: 4px;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.06),
-    0 2px 8px rgba(0,0,0,0.4);
-  color: #d4d4e8;
-}
-.kira-dot {
-  width: 24px; height: 24px;
-  background: linear-gradient(135deg, #7c3aed, #4c1d95);
-  border-radius: 7px;
-  border: 1px solid #6d28d9;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 11px;
-  margin-right: 8px;
-  flex-shrink: 0;
-  align-self: flex-end;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.15),
-    0 2px 4px rgba(0,0,0,0.5),
-    0 0 8px rgba(124,58,237,0.3);
-}
-
-/* Typing indicator */
-#typing {
-  display: none;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-#typing.show { display: flex; }
-.dots {
-  display: flex; gap: 5px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 14px;
-  padding: 10px 14px;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 6px rgba(0,0,0,0.4);
-}
-.dots span {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #a855f7 0%, #7c3aed 100%);
-  opacity: 0.5;
-  animation: dotBounce 1.2s ease-in-out infinite;
-  box-shadow: 0 0 4px rgba(168,85,247,0.4);
-}
-.dots span:nth-child(2) { animation-delay: 0.2s; }
-.dots span:nth-child(3) { animation-delay: 0.4s; }
-@keyframes dotBounce { 0%,80%,100%{transform:scale(1);opacity:0.4} 40%{transform:scale(1.4);opacity:1} }
-
-/* ── BOTTOM CONTROL PANEL ── */
-#panel {
-  flex-shrink: 0;
-  /* Heavy machined metal panel */
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0px, transparent 4px,
-      rgba(255,255,255,0.008) 4px, rgba(255,255,255,0.008) 5px
-    ),
-    linear-gradient(180deg, #1c1c2c 0%, #141420 40%, #0f0f1c 100%);
-  border-top: 1px solid #2a2a40;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.07),
-    0 -4px 16px rgba(0,0,0,0.5);
-  padding: 10px 16px 22px;
-}
-
-/* Wake word indicator strip */
-#ww-strip {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin-bottom: 10px;
-  height: 18px;
-}
-.ww-led {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #6ee7b7 0%, #059669 100%);
-  box-shadow:
-    inset 0 -1px 1px rgba(0,0,0,0.4),
-    0 0 6px rgba(110,231,183,0.6),
-    0 0 12px rgba(110,231,183,0.3);
-  animation: ledBlink 2.5s ease-in-out infinite;
-}
-@keyframes ledBlink { 0%,100%{opacity:1} 50%{opacity:0.3} }
-.ww-label {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--text-lo);
-  letter-spacing: 1.5px;
-}
-
-/* Text input — recessed panel */
-.input-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-#txt-wrap {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  /* Recessed inset */
-  background: linear-gradient(180deg, #07070f 0%, #0a0a14 100%);
-  border: 1px solid #1a1a2c;
-  border-top-color: #0a0a14;
-  border-radius: 10px;
-  padding: 0 6px 0 14px;
-  box-shadow:
-    inset 0 2px 6px rgba(0,0,0,0.7),
-    inset 0 1px 0 rgba(0,0,0,0.5),
-    0 1px 0 rgba(255,255,255,0.05);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-#txt-wrap:focus-within {
-  border-color: #4a1a7a;
-  box-shadow:
-    inset 0 2px 6px rgba(0,0,0,0.7),
-    0 0 0 1px rgba(139,92,246,0.2),
-    0 0 12px rgba(139,92,246,0.1);
-}
-#txt-in {
-  flex: 1;
-  background: none;
-  border: none;
-  outline: none;
-  color: var(--text-hi);
-  font-family: var(--font);
-  font-size: 13px;
-  font-weight: 300;
-  padding: 11px 0;
-  letter-spacing: 0.5px;
-  min-width: 0;
-}
-#txt-in::placeholder { color: var(--text-lo); }
-
-/* Send button */
-#send {
-  width: 34px; height: 34px;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  font-size: 14px;
-  display: flex; align-items: center; justify-content: center;
-  /* Lit-up purple button */
-  background: linear-gradient(145deg, #7c3aed 0%, #4c1d95 50%, #2e1065 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(192,132,252,0.25),
-    inset 0 -1px 0 rgba(0,0,0,0.4),
-    2px 2px 6px rgba(0,0,0,0.6),
-    0 0 12px rgba(124,58,237,0.25);
-  color: #e9d5ff;
-  transition: all 0.12s;
-  flex-shrink: 0;
-}
-#send:active {
-  background: linear-gradient(145deg, #2e1065 0%, #4c1d95 50%, #7c3aed 100%);
-  box-shadow:
-    inset 0 2px 5px rgba(0,0,0,0.7),
-    inset 0 -1px 0 rgba(192,132,252,0.1),
-    0 0 6px rgba(124,58,237,0.2);
-  transform: translateY(1px);
-}
-#send:disabled { opacity: 0.3; cursor: not-allowed; }
-
-/* ── BIG MIC BUTTON — Physical clicky feel ── */
-#mic-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-}
-
-.side-btn {
-  width: 44px; height: 44px;
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
-  font-size: 15px;
-  display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(145deg, #1e1e30 0%, #12121c 100%);
-  border: 1px solid #2a2a3e;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.07),
-    inset 0 -1px 0 rgba(0,0,0,0.4),
-    3px 3px 8px rgba(0,0,0,0.6),
-    -1px -1px 3px rgba(255,255,255,0.03);
-  color: var(--text-lo);
-  transition: all 0.12s;
-}
-.side-btn:active {
-  box-shadow: inset 0 3px 6px rgba(0,0,0,0.7), 1px 1px 3px rgba(0,0,0,0.5);
-  transform: translateY(1px);
-}
-.side-btn.on { color: #6ee7b7; border-color: #065f46; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 3px 3px 8px rgba(0,0,0,0.6), 0 0 8px rgba(16,185,129,0.2); }
-
-/* Main mic button */
-#mic-btn {
-  width: 72px; height: 72px;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
-  font-size: 26px;
-  display: flex; align-items: center; justify-content: center;
-  position: relative;
-  transition: all 0.15s;
-  /* Big convex chrome button */
-  background:
-    radial-gradient(circle at 35% 30%, rgba(255,255,255,0.2) 0%, transparent 50%),
-    linear-gradient(145deg, #2a2a44 0%, #18182a 40%, #0e0e1c 100%);
-  box-shadow:
-    inset 0 2px 4px rgba(255,255,255,0.12),
-    inset 0 -3px 8px rgba(0,0,0,0.6),
-    0 0 0 3px #0a0a14,
-    0 0 0 5px #222236,
-    0 0 0 6px #0a0a14,
-    6px 6px 16px rgba(0,0,0,0.7),
-    -2px -2px 6px rgba(255,255,255,0.04),
-    0 0 20px rgba(155,77,202,0.1);
-  color: var(--text-mid);
-}
-#mic-btn::before {
-  content: '';
-  position: absolute;
-  top: 8px; left: 12px;
-  width: 28px; height: 20px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(255,255,255,0.15) 0%, transparent 70%);
-  transform: rotate(-15deg);
-  pointer-events: none;
-}
-/* Pressed state */
-#mic-btn:active,
-#mic-btn.listening {
-  background:
-    radial-gradient(circle at 35% 30%, rgba(255,255,255,0.08) 0%, transparent 50%),
-    linear-gradient(145deg, #0e0e1c 0%, #18182a 60%, #2a2a44 100%);
-  box-shadow:
-    inset 0 3px 10px rgba(0,0,0,0.8),
-    inset 0 -1px 0 rgba(255,255,255,0.05),
-    0 0 0 3px #0a0a14,
-    0 0 0 5px #222236,
-    0 0 0 6px #0a0a14,
-    3px 3px 8px rgba(0,0,0,0.6),
-    0 0 25px rgba(232,67,147,0.4);
-  transform: translateY(2px);
-  color: #f9a8d4;
-}
-#mic-btn.processing {
-  animation: procPulse 0.7s ease-in-out infinite;
-  color: var(--gold);
-}
-@keyframes procPulse {
-  0%,100%{box-shadow:inset 0 2px 4px rgba(255,255,255,0.12),inset 0 -3px 8px rgba(0,0,0,0.6),0 0 0 3px #0a0a14,0 0 0 5px #222236,0 0 0 6px #0a0a14,6px 6px 16px rgba(0,0,0,0.7),0 0 16px rgba(201,162,39,0.2)}
-  50%{box-shadow:inset 0 2px 4px rgba(255,255,255,0.12),inset 0 -3px 8px rgba(0,0,0,0.6),0 0 0 3px #0a0a14,0 0 0 5px #222236,0 0 0 6px #0a0a14,6px 6px 16px rgba(0,0,0,0.7),0 0 30px rgba(201,162,39,0.5)}
-}
-
-/* ── SETTINGS MODAL ── */
-#modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(0,0,0,0.8);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  align-items: flex-end;
-}
-#modal.open { display: flex; }
-.sheet {
-  width: 100%;
-  max-height: 88vh;
-  overflow-y: auto;
-  padding: 22px 18px 36px;
-  animation: sheetUp 0.3s cubic-bezier(0.34,1.56,0.64,1);
-  /* Heavy metal bottom sheet */
-  background:
-    repeating-linear-gradient(
-      92deg,
-      transparent 0px, transparent 3px,
-      rgba(255,255,255,0.009) 3px, rgba(255,255,255,0.009) 4px
-    ),
-    linear-gradient(180deg, #1c1c2c 0%, #141420 100%);
-  border: 1px solid #2a2a3e;
-  border-bottom: none;
-  border-radius: 20px 20px 0 0;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.08),
-    0 -8px 24px rgba(0,0,0,0.7);
-}
-@keyframes sheetUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
-.sh-handle { width:32px;height:3px;background:rgba(255,255,255,0.12);border-radius:2px;margin:0 auto 18px; }
-.sh-title {
-  font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: 3px;
-  color: var(--gold);
-  margin-bottom: 20px;
-  text-transform: uppercase;
-}
-.sg { margin-bottom: 16px; }
-.slabel {
-  font-size: 10px;
-  color: var(--text-lo);
-  font-family: var(--mono);
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 7px;
-  display: block;
-}
-.sinput {
-  width: 100%;
-  background: linear-gradient(180deg, #07070f 0%, #0a0a14 100%);
-  border: 1px solid #1a1a2c;
-  border-top-color: #06060e;
-  border-radius: 9px;
-  color: var(--text-hi);
-  font-family: var(--font);
-  font-size: 13px;
-  font-weight: 300;
-  padding: 11px 13px;
-  outline: none;
-  transition: border-color 0.2s;
-  box-shadow: inset 0 2px 5px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.04);
-}
-.sinput:focus { border-color: #4a1a7a; }
-.sinput::placeholder { color: var(--text-lo); }
-.shint { font-size: 11px; color: var(--text-lo); margin-top: 5px; line-height: 1.6; font-weight: 300; }
-.shint a { color: var(--gold); text-decoration: none; }
-.sbtn {
-  width: 100%;
-  border: none;
-  border-radius: 12px;
-  color: #f0e0ff;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 2px;
-  padding: 14px;
-  cursor: pointer;
-  margin-top: 6px;
-  text-transform: uppercase;
-  /* Convex purple button */
-  background: linear-gradient(145deg, #7c3aed 0%, #5b21b6 50%, #3b0764 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.15),
-    inset 0 -2px 4px rgba(0,0,0,0.4),
-    3px 3px 8px rgba(0,0,0,0.6),
-    0 0 16px rgba(124,58,237,0.25);
-  transition: all 0.12s;
-}
-.sbtn:active {
-  background: linear-gradient(145deg, #3b0764 0%, #5b21b6 50%, #7c3aed 100%);
-  box-shadow: inset 0 3px 8px rgba(0,0,0,0.7), 0 0 8px rgba(124,58,237,0.2);
-  transform: translateY(1px);
-}
-
-/* ── TOAST ── */
-#toast {
-  position: fixed;
-  bottom: 90px; left: 50%; transform: translateX(-50%);
-  background: linear-gradient(145deg, #1e1e30, #14141e);
-  border: 1px solid #2a2a40;
-  border-radius: 100px;
-  padding: 9px 18px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: var(--text-mid);
-  z-index: 200;
-  opacity: 0; transition: opacity 0.3s;
-  pointer-events: none;
-  white-space: nowrap;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.06),
-    0 4px 12px rgba(0,0,0,0.6),
-    0 0 20px rgba(124,58,237,0.1);
-}
-#toast.show { opacity: 1; }
+/* MODAL */
+#modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(200,190,175,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:flex-end}
+#modal.op{display:flex}
+.sht{width:100%;max-height:88vh;overflow-y:auto;padding:20px 18px 36px;
+  animation:su .3s cubic-bezier(0.34,1.56,0.64,1);
+  background:linear-gradient(180deg,var(--white) 0%,var(--cream) 100%);
+  border:1px solid var(--bdr);border-bottom:none;border-radius:20px 20px 0 0;
+  box-shadow:0 -8px 40px var(--sd),inset 0 1px 0 var(--bdhi)}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.shdl{width:32px;height:3px;background:var(--ink4);border-radius:2px;margin:0 auto 18px}
+.shttl{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--ink);margin-bottom:18px;letter-spacing:1px}
+.sg2{margin-bottom:15px}
+.slbl{font-size:10px;color:var(--ink3);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;display:block;font-weight:400}
+.sin{width:100%;background:linear-gradient(180deg,var(--cream3) 0%,var(--cream2) 100%);
+  border:1px solid rgba(160,145,120,.25);border-top-color:rgba(160,145,120,.35);
+  border-radius:10px;color:var(--ink);font-family:var(--sans);font-size:13px;font-weight:300;
+  padding:11px 13px;outline:none;box-shadow:inset 0 2px 5px rgba(160,145,120,.15),0 1px 0 var(--bdhi);transition:box-shadow .2s}
+.sin:focus{box-shadow:inset 0 2px 5px rgba(160,145,120,.15),0 0 0 2px rgba(124,92,191,.12),0 1px 0 var(--bdhi)}
+.sin::placeholder{color:var(--ink4)}
+.hint{font-size:11px;color:var(--ink4);margin-top:5px;line-height:1.6;font-weight:300}
+.hint a{color:var(--goldd);text-decoration:none}
+.savbtn{width:100%;border:none;border-radius:12px;color:white;font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:1px;
+  padding:13px;cursor:pointer;margin-top:6px;
+  background:linear-gradient(145deg,#9870d0 0%,#7c5cbf 50%,#6040a0 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),4px 4px 12px var(--sd),0 0 16px rgba(124,92,191,.15);transition:all .12s}
+.savbtn:active{transform:translateY(1px);box-shadow:inset 0 3px 8px rgba(0,0,0,.2),1px 1px 4px var(--sd)}
+#tst{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(145deg,var(--white),var(--cream2));border:1px solid var(--bdr);border-radius:100px;
+  padding:9px 18px;font-size:11px;letter-spacing:1px;color:var(--ink2);z-index:200;
+  opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;
+  box-shadow:inset 0 1px 0 var(--bdhi),3px 3px 10px var(--sd)}
+#tst.sh{opacity:1}
 </style>
 </head>
 <body>
 <div id="app">
-  <!-- ── HEADER ── -->
   <header>
-    <div class="kira-logo">
-      <div class="kira-name">K I R A</div>
-      <div class="kira-sub">Personal AI • v2</div>
+    <div class="lw">
+      <div class="ln">K I R A</div>
+      <div class="ll"></div>
+      <div class="ls">Personal AI</div>
     </div>
-    <div class="hdr-btns">
-      <button class="meta-btn" id="voice-btn" onclick="toggleVoice()" title="Voice">🔊</button>
-      <button class="meta-btn" onclick="clearChat()" title="Clear">🗑</button>
-      <button class="meta-btn" onclick="openSettings()" title="Settings">⚙</button>
+    <div class="hbs">
+      <button class="hb" id="vbtn" onclick="toggleVoice()" title="Voice">
+        <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path id="vp" d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+      <button class="hb" onclick="clearChat()" title="Clear">
+        <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      </button>
+      <button class="hb" onclick="openSettings()" title="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
     </div>
   </header>
 
-  <!-- ── KIRA FACE ── -->
-  <div id="kira-stage">
-    <div style="position:relative;display:flex;align-items:center;justify-content:center;">
-      <div class="pulse-ring"></div>
-      <div class="pulse-ring"></div>
-      <div class="pulse-ring"></div>
-      <div id="orb-frame" class="idle">
-        <div id="orb">
-          <div id="orb-face">✦</div>
+  <div id="stage">
+    <div id="ow">
+      <div id="or">
+        <div class="pr"></div><div class="pr"></div><div class="pr"></div>
+      </div>
+      <div id="oc">
+        <canvas id="wv" width="88" height="88"></canvas>
+        <div id="oi">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L13.5 8.5L20 10L13.5 11.5L12 18L10.5 11.5L4 10L10.5 8.5L12 2Z" stroke="#b8966e" stroke-width="1.2" stroke-linejoin="round" fill="rgba(184,150,110,0.15)"/>
+          </svg>
         </div>
       </div>
     </div>
-    <div id="kira-status">WAITING...</div>
-    <div id="live-text"></div>
+    <div id="ks">Waiting...</div>
+    <div id="lt"></div>
   </div>
 
-  <!-- ── LANGUAGE PILLS ── -->
-  <div id="lang-strip"></div>
+  <div id="ls"></div>
 
-  <!-- ── CHAT ── -->
   <div id="chat">
-    <div id="welcome">
+    <div id="wl">
       <h3>Namaste — Main KIRA Hoon</h3>
-      <p style="font-weight:300">Wake word se jagao ya mic dabao.<br>Sab languages mein baat karo.</p>
-      <div class="ww-codes">
-        <span class="ww-code">"KIRA"</span>
-        <span class="ww-code">"HEY KIRA"</span>
-        <span class="ww-code">"ऐ KIRA"</span>
+      <p>Mujhe jagane ke liye kaho:</p>
+      <div class="wts">
+        <span class="wt">"KIRA"</span>
+        <span class="wt">"Hey KIRA"</span>
+        <span class="wt">"ऐ KIRA"</span>
       </div>
-      <div class="sug-row">
-        <div class="sug" onclick="quickAsk('Aaj ka mausam kaisa hai Jaipur mein?')">🌤 Mausam</div>
-        <div class="sug" onclick="quickAsk('Mujhe ek funny Hindi joke sunao')">😄 Joke</div>
-        <div class="sug" onclick="quickAsk('Aaj ke liye mujhe motivate karo')">💪 Motivation</div>
-        <div class="sug" onclick="quickAsk('Tell me an interesting fact')">🌟 Fun Fact</div>
-        <div class="sug" onclick="quickAsk('Расскажи мне что-нибудь интересное')">🇷🇺 Russian</div>
-        <div class="sug" onclick="quickAsk('给我讲个有趣的故事')">🇨🇳 Chinese</div>
+      <p style="margin-top:4px">Ya mic dabao aur seedha bolo</p>
+      <div class="sgs">
+        <div class="sg" onclick="qa('Aaj ka mausam kaisa hai?')">Mausam</div>
+        <div class="sg" onclick="qa('Mujhe ek funny joke sunao')">Joke</div>
+        <div class="sg" onclick="qa('Aaj ke liye mujhe motivate karo')">Motivation</div>
+        <div class="sg" onclick="qa('Tell me a fun fact')">Fun Fact</div>
+        <div class="sg" onclick="qa('Расскажи мне что-нибудь интересное')">Русский</div>
+        <div class="sg" onclick="qa('给我讲个有趣的故事')">中文</div>
       </div>
     </div>
-    <div id="typing">
-      <div class="kira-dot">✦</div>
-      <div class="dots"><span></span><span></span><span></span></div>
+    <div id="typ">
+      <div class="av"><svg viewBox="0 0 24 24"><path d="M12 2L13.5 8.5L20 10L13.5 11.5L12 18L10.5 11.5L4 10L10.5 8.5L12 2Z"/></svg></div>
+      <div class="dts"><span></span><span></span><span></span></div>
     </div>
   </div>
 
-  <!-- ── CONTROL PANEL ── -->
-  <div id="panel">
-    <div id="ww-strip">
-      <div class="ww-led" id="ww-led"></div>
-      <span class="ww-label">LISTENING FOR "KIRA"</span>
-    </div>
-    <div class="input-row">
-      <div id="txt-wrap">
-        <input type="text" id="txt-in" placeholder="Type anything for KIRA..." autocomplete="off" onkeydown="handleKey(event)">
-        <button id="send" onclick="sendText()">➤</button>
+  <div id="pnl">
+    <div id="wwr"><div class="wled" id="wled"></div><span class="wlbl">Listening for "KIRA"</span></div>
+    <div class="ir">
+      <div id="tw">
+        <input type="text" id="ti" placeholder="Type anything for KIRA..." autocomplete="off" onkeydown="hk(event)">
+        <button id="snd" onclick="sendTxt()">
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
       </div>
     </div>
-    <div id="mic-row">
-      <button class="side-btn on" id="voice-side" onclick="toggleVoice()" title="Voice on/off">🔊</button>
-      <button id="mic-btn" onclick="manualMic()" title="Push to talk">🎙</button>
-      <button class="side-btn" onclick="toggleSleep()" id="sleep-btn" title="Sleep">💤</button>
+    <div id="br">
+      <button class="sb on" id="vsb" onclick="toggleVoice()" title="Voice">
+        <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+      <button id="mb" onclick="manualMic()" title="Push to talk">
+        <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </button>
+      <button class="sb" id="slpb" onclick="toggleSleep()" title="Sleep">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
     </div>
-  </div>
-</div>
-
-<!-- ── SETTINGS MODAL ── -->
-<div id="modal" onclick="maybeClose(event)">
-  <div class="sheet">
-    <div class="sh-handle"></div>
-    <div class="sh-title">⚙ Config</div>
-    <div class="sg">
-      <label class="slabel">Gemini API Key *</label>
-      <input type="password" id="s-key" class="sinput" placeholder="AIzaSy...">
-      <p class="shint">Free key: <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com</a> → Get API Key</p>
-    </div>
-    <div class="sg">
-      <label class="slabel">Tumhara Naam</label>
-      <input type="text" id="s-name" class="sinput" placeholder="Rahul">
-    </div>
-    <div class="sg">
-      <label class="slabel">KIRA ki Personality</label>
-      <textarea id="s-persona" class="sinput" rows="3" placeholder="KIRA ek friendly aur smart AI hai..."></textarea>
-    </div>
-    <div class="sg">
-      <label class="slabel">Default Language</label>
-      <select id="s-lang" class="sinput"></select>
-    </div>
-    <button class="sbtn" onclick="saveSettings()">✦ Activate KIRA</button>
   </div>
 </div>
 
-<div id="toast"></div>
+<div id="modal" onclick="mc(event)">
+  <div class="sht">
+    <div class="shdl"></div>
+    <div class="shttl">Settings</div>
+    <div class="sg2"><label class="slbl">Gemini API Key</label>
+      <input type="password" id="sk" class="sin" placeholder="AIzaSy...">
+      <p class="hint">Free: <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com</a> → Get API Key</p></div>
+    <div class="sg2"><label class="slbl">Tumhara Naam</label><input type="text" id="sn" class="sin" placeholder="Rahul"></div>
+    <div class="sg2"><label class="slbl">KIRA ki Personality</label><textarea id="sp" class="sin" rows="3" placeholder="KIRA ek friendly AI hai..."></textarea></div>
+    <div class="sg2"><label class="slbl">Default Language</label><select id="sl" class="sin"></select></div>
+    <button class="savbtn" onclick="saveS()">Activate KIRA</button>
+  </div>
+</div>
+<div id="tst"></div>
 
 <script>
-const LANGS = [
-  {code:'hi-IN',name:'Hindi',e:'🇮🇳'},{code:'en-IN',name:'English',e:'🇬🇧'},
-  {code:'pa-IN',name:'Punjabi',e:'🇮🇳'},{code:'ru-RU',name:'Russian',e:'🇷🇺'},
-  {code:'zh-CN',name:'Chinese',e:'🇨🇳'},{code:'fr-FR',name:'French',e:'🇫🇷'},
-  {code:'de-DE',name:'German',e:'🇩🇪'},{code:'ja-JP',name:'Japanese',e:'🇯🇵'},
-  {code:'ar-SA',name:'Arabic',e:'🇸🇦'},{code:'ko-KR',name:'Korean',e:'🇰🇷'},
-  {code:'es-ES',name:'Spanish',e:'🇪🇸'},{code:'it-IT',name:'Italian',e:'🇮🇹'},
-];
-const WAKE = ['kira','hey kira','hi kira','ai kira','ए kira','kira sun','ok kira','okay kira'];
-
-let C = { apiKey:'', name:'Yaar', lang:'hi-IN', voiceOn:true, persona:'' };
-let history=[], state='idle', rec=null, isWW=false, wakeLock=null, selVoice=null;
-
-function init() {
-  try { const s=localStorage.getItem('kira_v3'); if(s) C={...C,...JSON.parse(s)}; } catch(e){}
-  buildLangStrip(); buildLangSel();
-  speechSynthesis.addEventListener('voiceschanged', loadVoices);
-  loadVoices();
-  if (!C.apiKey) { setTimeout(()=>{ showToast('API KEY REQUIRED'); openSettings(); }, 900); }
-  else { startWW(); requestWakeLock(); }
-}
-
-function buildLangStrip() {
-  document.getElementById('lang-strip').innerHTML = LANGS.map(l=>
-    `<div class="lpill ${l.code===C.lang?'active':''}" onclick="switchLang('${l.code}')">${l.e} ${l.name}</div>`
-  ).join('');
-}
-function buildLangSel() {
-  document.getElementById('s-lang').innerHTML = LANGS.map(l=>
-    `<option value="${l.code}" ${l.code===C.lang?'selected':''}>${l.e} ${l.name}</option>`
-  ).join('');
-}
-function switchLang(code) {
-  C.lang=code; saveConf(); buildLangStrip(); loadVoices();
-  showToast(LANGS.find(l=>l.code===code)?.name?.toUpperCase());
-  if (state==='idle') { stopRec(); setTimeout(doWW, 300); }
-}
-
-/* ── WAKE WORD ── */
-function startWW() { setState('idle'); setWWLight(true); doWW(); }
-function doWW() {
-  if (state!=='idle') return;
-  const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
-  if (!SR) return;
-  stopRec();
-  rec = new SR();
-  rec.continuous=false; rec.interimResults=false; rec.maxAlternatives=3;
-  rec.lang = C.lang;
-  rec.onresult = e=>{
-    const t = Array.from(e.results[0]).map(r=>r.transcript.toLowerCase()).join(' ');
-    if (WAKE.some(w=>t.includes(w))) {
-      let clean=t; WAKE.forEach(w=>{clean=clean.replace(new RegExp(w,'gi'),'').trim();});
-      wakeUp(clean);
-    } else { setTimeout(doWW,200); }
-  };
-  rec.onerror = err=>{
-    if (err.error==='not-allowed') { showToast('MIC PERMISSION REQUIRED'); return; }
-    if (state==='idle') setTimeout(doWW,400);
-  };
-  rec.onend = ()=>{ if(state==='idle') setTimeout(doWW,250); };
-  isWW=true; try{rec.start();}catch(e){setTimeout(doWW,500);}
-}
-
-function wakeUp(extra) {
-  isWW=false;
-  showToast('✦ KIRA ACTIVE');
-  requestWakeLock();
-  if (extra && extra.length>2) { handleInput(extra); }
-  else {
-    setState('listening'); setWWLight(false); setLive('Sun rahi hoon...');
-    listenCmd();
+/* WAVE */
+const cv=document.getElementById('wv'),cx=cv.getContext('2d');
+let wp=0,wa=4,wt=4,wc=[184,150,110],wtc=[184,150,110];
+const lp=(a,b,t)=>a+(b-a)*t;
+const lc=(a,b,t)=>a.map((v,i)=>Math.round(lp(v,b[i],t)));
+function drawW(){
+  const W=cv.width,H=cv.height;
+  cx.clearRect(0,0,W,H);
+  wa=lp(wa,wt,.05); wc=lc(wc,wtc,.04);
+  const[r,g,b]=wc;
+  for(let w=0;w<3;w++){
+    cx.beginPath();
+    const off=(w*Math.PI*2)/3,amp=wa*(1-w*.2),freq=.025+w*.005,spd=.04+w*.01,alpha=.25-w*.06;
+    for(let x=0;x<=W;x++){
+      const y=H/2+Math.sin(x*freq+wp*spd+off)*amp+Math.sin(x*freq*1.8+wp*spd*1.3+off)*amp*.4;
+      x===0?cx.moveTo(x,y):cx.lineTo(x,y);
+    }
+    cx.lineTo(W,H);cx.lineTo(0,H);cx.closePath();
+    cx.fillStyle=`rgba(${r},${g},${b},${alpha})`;cx.fill();
   }
+  wp++;requestAnimationFrame(drawW);
+}
+drawW();
+function setW(s){const m={idle:[4,[184,150,110]],listening:[18,[160,80,200]],thinking:[8,[200,160,80]],speaking:[14,[124,92,191]],sleeping:[1,[180,175,165]]};const[a,c]=m[s]||m.idle;wt=a;wtc=c;}
+
+/* CONFIG */
+const LANGS=[{code:'hi-IN',name:'Hindi',e:'🇮🇳'},{code:'en-IN',name:'English',e:'🇬🇧'},{code:'pa-IN',name:'Punjabi',e:'🇮🇳'},{code:'ru-RU',name:'Russian',e:'🇷🇺'},{code:'zh-CN',name:'Chinese',e:'🇨🇳'},{code:'fr-FR',name:'French',e:'🇫🇷'},{code:'de-DE',name:'German',e:'🇩🇪'},{code:'ja-JP',name:'Japanese',e:'🇯🇵'},{code:'ar-SA',name:'Arabic',e:'🇸🇦'},{code:'ko-KR',name:'Korean',e:'🇰🇷'},{code:'es-ES',name:'Spanish',e:'🇪🇸'},{code:'it-IT',name:'Italian',e:'🇮🇹'}];
+const WAKE=['kira','hey kira','hi kira','ai kira','ए kira','ok kira'];
+let C={apiKey:'',name:'Yaar',lang:'hi-IN',voiceOn:true,persona:''};
+let hist=[],AS='idle',rec=null,wl=null,sv=null;
+
+function init(){
+  try{const s=localStorage.getItem('kira5');if(s)C={...C,...JSON.parse(s)};}catch(e){}
+  bLS();bSel();
+  speechSynthesis.addEventListener('voiceschanged',lv);lv();
+  updVI();
+  if(!C.apiKey){setTimeout(()=>{toast('Settings mein API key daalo');openSettings();},900);}
+  else{startWW();rWL();}
 }
 
-function listenCmd() {
-  const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
-  if (!SR) return;
-  stopRec();
-  rec = new SR();
-  rec.continuous=false; rec.interimResults=true; rec.lang=C.lang;
-  rec.onresult = e=>{
-    const t=e.results[0][0].transcript, final=e.results[0].isFinal;
-    setLive(t);
-    if (final) { setLive(''); handleInput(t); }
-  };
-  rec.onerror = ()=>{ setLive(''); setState('idle'); setWWLight(true); setTimeout(doWW,300); };
-  rec.onend = ()=>{ if(state==='listening'){ setLive(''); setState('idle'); setWWLight(true); setTimeout(doWW,300); } };
-  try{rec.start();}catch(e){}
+/* VOICE */
+function lv(){
+  const vs=speechSynthesis.getVoices();if(!vs.length)return;
+  const lc2=C.lang.split('-')[0];
+  const fem=['female','woman','girl','zira','samantha','karen','moira','tessa','fiona','veena','lekha','heera','priya','google hindi female','google uk english female','google us english female'];
+  sv=vs.find(v=>v.lang.startsWith(lc2)&&fem.some(k=>v.name.toLowerCase().includes(k)))||
+     vs.find(v=>v.lang.startsWith(lc2)&&v.name.toLowerCase().includes('google')&&!v.name.toLowerCase().includes('male'))||
+     vs.find(v=>v.lang.startsWith(lc2)&&v.localService)||
+     vs.find(v=>v.lang.startsWith(lc2))||
+     vs.find(v=>v.lang.startsWith('en')&&fem.some(k=>v.name.toLowerCase().includes(k)))||
+     vs[0]||null;
 }
-
-function stopRec() { isWW=false; if(rec){try{rec.abort();}catch(e){}} }
-
-function manualMic() {
-  if (!C.apiKey) { openSettings(); return; }
-  if (state==='speaking') { speechSynthesis.cancel(); reboot(); return; }
-  if (state==='listening') { stopRec(); setState('idle'); setWWLight(true); setTimeout(doWW,300); return; }
-  stopRec(); setState('listening'); setWWLight(false); setLive('Sun rahi hoon...');
-  listenCmd();
-}
-
-/* ── TEXT INPUT ── */
-function handleKey(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendText();} }
-function sendText() {
-  const v=document.getElementById('txt-in').value.trim();
-  if (!v) return;
-  if (!C.apiKey) { openSettings(); return; }
-  document.getElementById('txt-in').value='';
-  stopRec(); document.getElementById('welcome').style.display='none';
-  handleInput(v);
-}
-function quickAsk(q) { if(!C.apiKey){openSettings();return;} document.getElementById('welcome').style.display='none'; stopRec(); handleInput(q); }
-
-/* ── CORE ── */
-async function handleInput(text) {
-  if (!text||text.length<1) { reboot(); return; }
-  addMsg('user',text); setState('thinking'); showTyping(true);
-  document.getElementById('send').disabled=true;
-  document.getElementById('mic-btn').classList.add('processing');
-  const reply = await gemini(text);
-  showTyping(false);
-  document.getElementById('send').disabled=false;
-  document.getElementById('mic-btn').classList.remove('processing');
-  addMsg('ai',reply);
-  if (C.voiceOn) speak(reply,()=>reboot()); else reboot();
-}
-function reboot() { if(state!=='sleeping'){ setState('idle'); setWWLight(true); setTimeout(doWW,400); } }
-
-/* ── GEMINI ── */
-async function gemini(text) {
-  const sys = C.persona ||
-    `You are KIRA, a smart, warm and helpful personal AI assistant for ${C.name}.
-    Always detect and respond in the SAME language the user uses.
-    Hindi → Hindi. English → English. Russian → Russian. Chinese → Chinese. Punjabi → Punjabi. And so on.
-    Be concise, natural and friendly. Today: ${new Date().toLocaleDateString('en-IN',{dateStyle:'full'})}.`;
-  history.push({role:'user',parts:[{text}]});
-  if(history.length>20) history=history.slice(-20);
-  try {
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${C.apiKey}`,
-      {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-        system_instruction:{parts:[{text:sys}]},
-        contents:history,
-        generationConfig:{maxOutputTokens:350,temperature:0.85},
-        safetySettings:[
-          {category:"HARM_CATEGORY_HARASSMENT",threshold:"BLOCK_ONLY_HIGH"},
-          {category:"HARM_CATEGORY_HATE_SPEECH",threshold:"BLOCK_ONLY_HIGH"},
-          {category:"HARM_CATEGORY_SEXUALLY_EXPLICIT",threshold:"BLOCK_ONLY_HIGH"},
-          {category:"HARM_CATEGORY_DANGEROUS_CONTENT",threshold:"BLOCK_ONLY_HIGH"}
-        ]
-      })}
-    );
-    const d=await r.json();
-    if(d.error) throw new Error(d.error.message);
-    const reply=d.candidates?.[0]?.content?.parts?.[0]?.text||'Error. Retry.';
-    history.push({role:'model',parts:[{text:reply}]});
-    return reply;
-  } catch(e) {
-    history.pop();
-    if(e.message?.includes('API_KEY')||e.message?.includes('401')) return 'API key invalid. Please update in settings.';
-    if(e.message?.includes('429')) return 'Too many requests. Please wait a moment.';
-    return 'Connection error: '+e.message;
-  }
-}
-
-/* ── TTS ── */
-function loadVoices() {
-  const vs=speechSynthesis.getVoices(); if(!vs.length) return;
-  const lc=C.lang.split('-')[0];
-  const fem=['female','woman','girl','zira','samantha','karen','moira','tessa','fiona','veena','google hindi female','google uk english female'];
-  selVoice =
-    vs.find(v=>v.lang.startsWith(lc)&&fem.some(k=>v.name.toLowerCase().includes(k))) ||
-    vs.find(v=>v.lang.startsWith(lc)&&v.name.toLowerCase().includes('google')) ||
-    vs.find(v=>v.lang.startsWith(lc)) ||
-    vs.find(v=>v.lang.startsWith('en')&&fem.some(k=>v.name.toLowerCase().includes(k))) ||
-    vs[0] || null;
-}
-
-function speak(text, cb) {
-  if (!C.voiceOn) { cb&&cb(); return; }
+function speak(text,cb){
+  if(!C.voiceOn){cb&&cb();return;}
   speechSynthesis.cancel();
   const clean=text.replace(/[*_#`~\[\]]/g,'').replace(/https?:\/\/\S+/g,'').replace(/\n+/g,' ').trim();
   const u=new SpeechSynthesisUtterance(clean);
-  if (selVoice) u.voice=selVoice;
-  u.lang=C.lang; u.rate=0.94; u.pitch=1.2; u.volume=1;
+  if(!sv)lv();if(sv)u.voice=sv;
+  u.lang=C.lang;u.rate=0.92;u.pitch=1.25;u.volume=1;
   setState('speaking');
-  u.onend=()=>{ setState('idle'); cb&&cb(); };
-  u.onerror=()=>{ setState('idle'); cb&&cb(); };
+  u.onend=()=>{setState('idle');cb&&cb();};
+  u.onerror=()=>{setState('idle');cb&&cb();};
   speechSynthesis.speak(u);
 }
-
-function toggleVoice() {
-  C.voiceOn=!C.voiceOn; saveConf();
+function toggleVoice(){C.voiceOn=!C.voiceOn;saveC();if(!C.voiceOn)speechSynthesis.cancel();updVI();toast(C.voiceOn?'Voice on':'Voice off');}
+function updVI(){
   const on=C.voiceOn;
-  document.getElementById('voice-btn').textContent=on?'🔊':'🔇';
-  document.getElementById('voice-side').textContent=on?'🔊':'🔇';
-  document.getElementById('voice-side').classList.toggle('on',on);
-  if(!on) speechSynthesis.cancel();
-  showToast(on?'VOICE ON':'VOICE OFF');
+  document.getElementById('vsb').classList.toggle('on',on);
+  document.getElementById('vp').style.opacity=on?'1':'0.2';
 }
 
-/* ── STATE ── */
-function setState(s) {
-  state=s;
-  const orb=document.getElementById('orb-frame');
-  orb.className=s;
-  // Also update pulse rings parent
-  const rings=document.querySelectorAll('.pulse-ring');
-  rings.forEach(r=>r.style.borderColor=(
-    s==='listening'?'rgba(232,67,147,0.4)':
-    s==='speaking'?'rgba(56,189,248,0.4)':'rgba(155,77,202,0.3)'
-  ));
-  const mic=document.getElementById('mic-btn');
-  mic.classList.toggle('listening',s==='listening');
-  const statusMap={idle:'WAITING...',listening:'LISTENING...',thinking:'THINKING...',speaking:'SPEAKING...',sleeping:'SLEEPING'};
-  const statusEl=document.getElementById('kira-status');
-  statusEl.textContent=statusMap[s]||'';
-  statusEl.className=s;
+/* WAKE WORD */
+function startWW(){setState('idle');setWWL(true);doWW();}
+function doWW(){
+  if(AS!=='idle')return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  stopR();rec=new SR();
+  rec.continuous=false;rec.interimResults=false;rec.maxAlternatives=3;rec.lang=C.lang;
+  rec.onresult=e=>{
+    const t=Array.from(e.results[0]).map(r=>r.transcript.toLowerCase()).join(' ');
+    if(WAKE.some(w=>t.includes(w))){let cl=t;WAKE.forEach(w=>{cl=cl.replace(new RegExp(w,'gi'),'').trim();});wakeUp(cl);}
+    else setTimeout(doWW,200);
+  };
+  rec.onerror=err=>{if(err.error==='not-allowed'){toast('Mic permission required');return;}if(AS==='idle')setTimeout(doWW,400);};
+  rec.onend=()=>{if(AS==='idle')setTimeout(doWW,250);};
+  try{rec.start();}catch(e){setTimeout(doWW,500);}
 }
-function setWWLight(on) {
-  document.getElementById('ww-led').style.opacity=on?'1':'0.2';
-  document.getElementById('ww-strip').style.opacity=on?'1':'0.4';
+function wakeUp(extra){
+  toast('KIRA active ✦');rWL();
+  if(extra&&extra.length>2)handleInput(extra);
+  else{setState('listening');setWWL(false);setLT('Sun rahi hoon...');listenCmd();}
 }
-function setLive(t) {
-  const el=document.getElementById('live-text');
-  el.textContent=t; el.classList.toggle('active',!!t);
+function listenCmd(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  stopR();rec=new SR();rec.continuous=false;rec.interimResults=true;rec.lang=C.lang;
+  rec.onresult=e=>{const t=e.results[0][0].transcript,f=e.results[0].isFinal;setLT(t);if(f){setLT('');handleInput(t);}};
+  rec.onerror=()=>{setLT('');setState('idle');setWWL(true);setTimeout(doWW,300);};
+  rec.onend=()=>{if(AS==='listening'){setLT('');setState('idle');setWWL(true);setTimeout(doWW,300);}};
+  try{rec.start();}catch(e){}
 }
-function showTyping(s) {
-  document.getElementById('typing').classList.toggle('show',s);
-  if(s) document.getElementById('chat').scrollTop=99999;
+function stopR(){if(rec){try{rec.abort();}catch(e){}}}
+function manualMic(){
+  if(!C.apiKey){openSettings();return;}
+  if(AS==='speaking'){speechSynthesis.cancel();reboot();return;}
+  if(AS==='listening'){stopR();setState('idle');setWWL(true);setTimeout(doWW,300);return;}
+  stopR();setState('listening');setWWL(false);setLT('Sun rahi hoon...');listenCmd();
 }
-function addMsg(role,text) {
-  const chat=document.getElementById('chat'), typing=document.getElementById('typing');
-  const row=document.createElement('div');
-  row.className=`msg-row ${role}`;
+
+/* INPUT */
+function hk(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendTxt();}}
+function sendTxt(){
+  const v=document.getElementById('ti').value.trim();
+  if(!v||!C.apiKey){if(!C.apiKey)openSettings();return;}
+  document.getElementById('ti').value='';stopR();
+  document.getElementById('wl').style.display='none';handleInput(v);
+}
+function qa(q){if(!C.apiKey){openSettings();return;}document.getElementById('wl').style.display='none';stopR();handleInput(q);}
+
+/* CORE */
+async function handleInput(text){
+  if(!text||text.length<1){reboot();return;}
+  addMsg('u',text);setState('thinking');showTyp(true);
+  document.getElementById('snd').disabled=true;
+  document.getElementById('mb').classList.add('proc');
+  const reply=await gemini(text);
+  showTyp(false);document.getElementById('snd').disabled=false;
+  document.getElementById('mb').classList.remove('proc');
+  addMsg('a',reply);
+  if(C.voiceOn)speak(reply,()=>reboot());else reboot();
+}
+function reboot(){if(AS!=='sleeping'){setState('idle');setWWL(true);setTimeout(doWW,400);}}
+
+/* GEMINI — FIXED MODEL gemini-2.0-flash */
+async function gemini(text){
+  const sys=C.persona||`You are KIRA, a warm, smart and helpful personal AI for ${C.name}. Detect and ALWAYS respond in the SAME language the user uses. Hindi→Hindi, English→English, Russian→Russian, Chinese→Chinese, Punjabi→Punjabi, etc. Be concise, natural and friendly. Today: ${new Date().toLocaleDateString('en-IN',{dateStyle:'full'})}.`;
+  hist.push({role:'user',parts:[{text}]});
+  if(hist.length>20)hist=hist.slice(-20);
+  try{
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${C.apiKey}`,
+      {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        system_instruction:{parts:[{text:sys}]},contents:hist,
+        generationConfig:{maxOutputTokens:350,temperature:0.85},
+        safetySettings:[{category:"HARM_CATEGORY_HARASSMENT",threshold:"BLOCK_ONLY_HIGH"},{category:"HARM_CATEGORY_HATE_SPEECH",threshold:"BLOCK_ONLY_HIGH"},{category:"HARM_CATEGORY_SEXUALLY_EXPLICIT",threshold:"BLOCK_ONLY_HIGH"},{category:"HARM_CATEGORY_DANGEROUS_CONTENT",threshold:"BLOCK_ONLY_HIGH"}]
+      })});
+    const d=await r.json();
+    if(d.error)throw new Error(d.error.message);
+    const rep=d.candidates?.[0]?.content?.parts?.[0]?.text||'Please try again.';
+    hist.push({role:'model',parts:[{text:rep}]});return rep;
+  }catch(e){
+    hist.pop();
+    if(e.message?.includes('API_KEY')||e.message?.includes('401'))return 'API key invalid. Update in Settings.';
+    if(e.message?.includes('429'))return 'Too many requests. Please wait.';
+    return 'Error: '+e.message;
+  }
+}
+
+/* UI */
+function setState(s){
+  AS=s;document.getElementById('oc').className=s;
+  document.getElementById('mb').classList.toggle('on',s==='listening');
+  setW(s);
+  const m={idle:'Waiting...',listening:'Listening...',thinking:'Thinking...',speaking:'Speaking...',sleeping:'Sleeping'};
+  const el=document.getElementById('ks');el.textContent=m[s]||'';el.className=s;
+}
+function setWWL(on){document.getElementById('wled').style.opacity=on?'1':'.25';document.getElementById('wwr').style.opacity=on?'1':'.4';}
+function setLT(t){const el=document.getElementById('lt');el.textContent=t;el.classList.toggle('active',!!t);}
+function showTyp(s){document.getElementById('typ').classList.toggle('sh',s);if(s)document.getElementById('chat').scrollTop=99999;}
+function addMsg(r,text){
+  const chat=document.getElementById('chat'),typ=document.getElementById('typ'),row=document.createElement('div');
+  row.className=`mr ${r}`;
   const safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
-  row.innerHTML=role==='ai'?`<div class="kira-dot">✦</div><div class="bubble">${safe}</div>`:`<div class="bubble">${safe}</div>`;
-  chat.insertBefore(row,typing);
-  chat.scrollTop=99999;
+  row.innerHTML=r==='a'?`<div class="av"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L13.5 8.5L20 10L13.5 11.5L12 18L10.5 11.5L4 10L10.5 8.5L12 2Z"/></svg></div><div class="bbl">${safe}</div>`:`<div class="bbl">${safe}</div>`;
+  chat.insertBefore(row,typ);chat.scrollTop=99999;
 }
-function clearChat() {
-  history=[];
-  document.querySelectorAll('.msg-row').forEach(m=>m.remove());
-  document.getElementById('welcome').style.display='';
-  showToast('CHAT CLEARED');
-}
-function toggleSleep() {
-  const btn=document.getElementById('sleep-btn');
-  if(state==='sleeping') {
-    btn.textContent='💤'; startWW(); requestWakeLock(); showToast('KIRA ACTIVE');
-  } else {
-    speechSynthesis.cancel(); stopRec(); setState('sleeping');
-    setWWLight(false); btn.textContent='▶'; if(wakeLock){wakeLock.release();wakeLock=null;}
-    showToast('KIRA SLEEPING');
-  }
+function clearChat(){hist=[];document.querySelectorAll('.mr').forEach(m=>m.remove());document.getElementById('wl').style.display='';toast('Chat cleared');}
+function toggleSleep(){
+  if(AS==='sleeping'){document.getElementById('slpb').classList.remove('on');startWW();rWL();toast('KIRA active');}
+  else{speechSynthesis.cancel();stopR();setState('sleeping');setWWL(false);document.getElementById('slpb').classList.add('on');if(wl){wl.release();wl=null;}toast('KIRA sleeping');}
 }
 
-/* ── SETTINGS ── */
-function openSettings() {
-  document.getElementById('s-key').value=C.apiKey||'';
-  document.getElementById('s-name').value=C.name||'';
-  document.getElementById('s-persona').value=C.persona||'';
-  document.getElementById('s-lang').value=C.lang;
-  document.getElementById('modal').classList.add('open');
-}
-function maybeClose(e) { if(e.target===document.getElementById('modal')) document.getElementById('modal').classList.remove('open'); }
-function saveSettings() {
-  C.apiKey=document.getElementById('s-key').value.trim();
-  C.name=document.getElementById('s-name').value.trim()||'Yaar';
-  C.persona=document.getElementById('s-persona').value.trim();
-  C.lang=document.getElementById('s-lang').value;
-  saveConf();
-  document.getElementById('modal').classList.remove('open');
-  buildLangStrip(); buildLangSel(); loadVoices();
-  showToast('KIRA CONFIGURED');
-  if(C.apiKey){ if(state==='sleeping') toggleSleep(); else { stopRec(); startWW(); requestWakeLock(); } }
-}
-function saveConf() { localStorage.setItem('kira_v3',JSON.stringify(C)); }
+/* LANG */
+function bLS(){document.getElementById('ls').innerHTML=LANGS.map(l=>`<div class="lp ${l.code===C.lang?'on':''}" onclick="swL('${l.code}')">${l.e} ${l.name}</div>`).join('');}
+function bSel(){document.getElementById('sl').innerHTML=LANGS.map(l=>`<option value="${l.code}" ${l.code===C.lang?'selected':''}>${l.e} ${l.name}</option>`).join('');}
+function swL(c){C.lang=c;saveC();bLS();lv();toast(LANGS.find(l=>l.code===c)?.name);if(AS==='idle'){stopR();setTimeout(doWW,300);}}
 
-/* ── WAKE LOCK ── */
-async function requestWakeLock() {
-  try { if(navigator.wakeLock&&!wakeLock){ wakeLock=await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release',()=>{wakeLock=null;}); } } catch(e){}
+/* SETTINGS */
+function openSettings(){document.getElementById('sk').value=C.apiKey||'';document.getElementById('sn').value=C.name||'';document.getElementById('sp').value=C.persona||'';document.getElementById('sl').value=C.lang;document.getElementById('modal').classList.add('op');}
+function mc(e){if(e.target===document.getElementById('modal'))document.getElementById('modal').classList.remove('op');}
+function saveS(){
+  C.apiKey=document.getElementById('sk').value.trim();C.name=document.getElementById('sn').value.trim()||'Yaar';
+  C.persona=document.getElementById('sp').value.trim();C.lang=document.getElementById('sl').value;
+  saveC();document.getElementById('modal').classList.remove('op');bLS();bSel();lv();toast('KIRA ready');
+  if(C.apiKey){if(AS==='sleeping')toggleSleep();else{stopR();startWW();rWL();}}
 }
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') requestWakeLock(); });
+function saveC(){localStorage.setItem('kira5',JSON.stringify(C));}
 
-/* ── TOAST ── */
-function showToast(msg,ms=2200) {
-  const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),ms);
-}
+/* WAKE LOCK */
+async function rWL(){try{if(navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null;});}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')rWL();});
 
-/* ── KEYBOARD ── */
-document.addEventListener('keydown',e=>{
-  if(e.code==='Space'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){
-    e.preventDefault(); manualMic();
-  }
-});
+/* TOAST */
+function toast(msg,ms=2200){const t=document.getElementById('tst');t.textContent=msg;t.classList.add('sh');setTimeout(()=>t.classList.remove('sh'),ms);}
+
+/* KEYBOARD */
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();manualMic();}});
 
 init();
 </script>
