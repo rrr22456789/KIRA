@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#f0ede8">
+<meta name="theme-color" content="#f5f2ed">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="KIRA">
+<meta name="apple-mobile-web-app-title" content="KIRA AI">
+<link rel="manifest" id="manifest-link">
 <title>KIRA — Personal AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#f5f2ed;--cream2:#ede9e2;--cream3:#e4dfd7;--white:#faf9f7;
   --sd:rgba(160,145,120,0.35);--sm:rgba(180,165,140,0.2);--sl:rgba(255,255,255,0.95);
   --gold:#b8966e;--goldl:#d4b896;--goldd:#8a6a44;
   --ink:#2a2420;--ink2:#6b5d50;--ink3:#a89880;--ink4:#c8bfb0;
-  --vio:#7c5cbf;--viol:#a080d8;
+  --vio:#7c5cbf;--grn:#2d8a5e;--red:#c0392b;
   --bdr:rgba(160,145,120,0.2);--bdhi:rgba(255,255,255,0.9);
   --serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',sans-serif;
-  --grn:#2d8a5e;--red:#c0392b;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;width:100%;position:fixed;overflow:hidden;font-family:var(--sans);color:var(--ink);
@@ -45,18 +45,15 @@ header{flex-shrink:0;padding:14px 18px 12px;display:flex;align-items:center;just
 .hb{width:32px;height:32px;border-radius:9px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;
   background:linear-gradient(145deg,var(--white) 0%,var(--cream2) 100%);
   box-shadow:inset 0 1px 0 var(--bdhi),inset 0 -1px 0 rgba(160,145,120,0.15),3px 3px 7px var(--sd),-1px -1px 3px var(--sl)}
-.hb:active{background:linear-gradient(145deg,var(--cream3) 0%,var(--cream2) 100%);box-shadow:inset 0 2px 4px rgba(160,145,120,0.25),1px 1px 3px var(--sd);transform:translateY(1px)}
+.hb:active{background:linear-gradient(145deg,var(--cream3),var(--cream2));box-shadow:inset 0 2px 4px rgba(160,145,120,0.25),1px 1px 3px var(--sd);transform:translateY(1px)}
 .hb svg{width:15px;height:15px;stroke:var(--ink2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-
-/* API BADGE */
-#api-badge{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;font-size:10px;letter-spacing:.5px;font-weight:500;cursor:pointer;transition:all .2s;
-  background:linear-gradient(145deg,var(--white),var(--cream2));border:1px solid var(--bdr);
-  box-shadow:inset 0 1px 0 var(--bdhi),2px 2px 5px var(--sm)}
-#api-badge .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
-#api-badge .dot.ok{background:var(--grn);box-shadow:0 0 4px rgba(45,138,94,.5)}
-#api-badge .dot.err{background:var(--red);box-shadow:0 0 4px rgba(192,57,43,.5)}
-#api-badge .dot.none{background:var(--ink4)}
-#api-badge span{color:var(--ink2)}
+#abadge{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;font-size:10px;letter-spacing:.5px;cursor:pointer;
+  background:linear-gradient(145deg,var(--white),var(--cream2));border:1px solid var(--bdr);box-shadow:inset 0 1px 0 var(--bdhi),2px 2px 5px var(--sm)}
+#abadge .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dok{background:var(--grn);box-shadow:0 0 4px rgba(45,138,94,.5)}
+.derr{background:var(--red);box-shadow:0 0 4px rgba(192,57,43,.5)}
+.dnone{background:var(--ink4)}
+#abadge span{color:var(--ink2);font-weight:400}
 
 /* STAGE */
 #stage{flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding:20px 0 12px;gap:10px;
@@ -87,13 +84,12 @@ canvas#wv{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 #lt.active{color:var(--vio)}
 
 /* LANG */
-#lsb{flex-shrink:0;display:flex;gap:6px;overflow-x:auto;padding:7px 16px;scrollbar-width:none;border-bottom:1px solid var(--bdr);background:linear-gradient(180deg,rgba(245,242,237,0.8) 0%,transparent 100%)}
+#lsb{flex-shrink:0;display:flex;gap:6px;overflow-x:auto;padding:7px 16px;scrollbar-width:none;border-bottom:1px solid var(--bdr)}
 #lsb::-webkit-scrollbar{display:none}
-.lp{flex-shrink:0;padding:5px 11px;border-radius:100px;font-size:11px;font-weight:400;letter-spacing:.5px;cursor:pointer;transition:all .15s;
+.lp{flex-shrink:0;padding:5px 11px;border-radius:100px;font-size:11px;cursor:pointer;transition:all .15s;
   background:linear-gradient(145deg,var(--white) 0%,var(--cream2) 100%);border:1px solid var(--bdr);color:var(--ink3);
   box-shadow:inset 0 1px 0 var(--bdhi),2px 2px 5px var(--sm),-1px -1px 3px var(--sl)}
-.lp:active{transform:translateY(1px)}
-.lp.on{background:linear-gradient(145deg,#f0eaf8 0%,#e4d8f4 100%);border-color:rgba(124,92,191,.3);color:var(--vio);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),2px 2px 5px var(--sm),0 0 8px rgba(124,92,191,.1)}
+.lp.on{background:linear-gradient(145deg,#f0eaf8 0%,#e4d8f4 100%);border-color:rgba(124,92,191,.3);color:var(--vio);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),2px 2px 5px var(--sm)}
 
 /* CHAT */
 #chat{flex:1;overflow-y:auto;padding:14px 16px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
@@ -108,19 +104,19 @@ canvas#wv{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 .sg{padding:7px 13px;border-radius:10px;font-size:11px;cursor:pointer;color:var(--ink2);font-weight:300;
   background:linear-gradient(145deg,var(--white) 0%,var(--cream2) 100%);border:1px solid var(--bdr);
   box-shadow:inset 0 1px 0 var(--bdhi),2px 2px 6px var(--sm),-1px -1px 3px var(--sl);transition:all .15s}
-.sg:active{transform:translateY(1px);box-shadow:inset 0 2px 4px var(--sm)}
+.sg:active{transform:translateY(1px)}
 .mr{display:flex;margin-bottom:12px;animation:mi .25s ease-out}
 @keyframes mi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .mr.u{justify-content:flex-end}
 .mr.a{justify-content:flex-start;align-items:flex-end;gap:8px}
 .bbl{max-width:80%;padding:10px 14px;font-size:13px;line-height:1.7;word-break:break-word;font-weight:300}
-.u .bbl{border-radius:16px 16px 4px 16px;background:linear-gradient(145deg,#ede5f8 0%,#e0d4f0 100%);border:1px solid rgba(124,92,191,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),3px 3px 10px var(--sm);color:var(--ink)}
-.a .bbl{border-radius:16px 16px 16px 4px;background:linear-gradient(145deg,var(--white) 0%,var(--cream2) 100%);border:1px solid var(--bdr);box-shadow:inset 0 1px 0 var(--bdhi),3px 3px 10px var(--sm);color:var(--ink)}
-.av{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:linear-gradient(145deg,#ede5f8 0%,#d4c4f0 100%);border:1px solid rgba(124,92,191,.2);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),2px 2px 5px var(--sm)}
+.u .bbl{border-radius:16px 16px 4px 16px;background:linear-gradient(145deg,#ede5f8,#e0d4f0);border:1px solid rgba(124,92,191,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),3px 3px 10px var(--sm);color:var(--ink)}
+.a .bbl{border-radius:16px 16px 16px 4px;background:linear-gradient(145deg,var(--white),var(--cream2));border:1px solid var(--bdr);box-shadow:inset 0 1px 0 var(--bdhi),3px 3px 10px var(--sm);color:var(--ink)}
+.av{width:26px;height:26px;flex-shrink:0;border-radius:8px;background:linear-gradient(145deg,#ede5f8,#d4c4f0);border:1px solid rgba(124,92,191,.2);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),2px 2px 5px var(--sm)}
 .av svg{width:13px;height:13px;stroke:var(--vio);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 #typ{display:none;align-items:flex-end;gap:8px;margin-bottom:12px}
 #typ.sh{display:flex}
-.dts{display:flex;gap:5px;padding:10px 14px;background:linear-gradient(145deg,var(--white) 0%,var(--cream2) 100%);border:1px solid var(--bdr);border-radius:16px 16px 16px 4px;box-shadow:inset 0 1px 0 var(--bdhi),3px 3px 10px var(--sm)}
+.dts{display:flex;gap:5px;padding:10px 14px;background:linear-gradient(145deg,var(--white),var(--cream2));border:1px solid var(--bdr);border-radius:16px 16px 16px 4px;box-shadow:inset 0 1px 0 var(--bdhi),3px 3px 10px var(--sm)}
 .dts span{width:6px;height:6px;border-radius:50%;background:var(--ink4);animation:db 1.2s ease-in-out infinite}
 .dts span:nth-child(2){animation-delay:.2s}
 .dts span:nth-child(3){animation-delay:.4s}
@@ -131,26 +127,26 @@ canvas#wv{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 #wwr{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px;height:16px}
 .wled{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#7cd4a0 0%,#059669 100%);box-shadow:0 0 5px rgba(5,150,105,.5);animation:lp 2.5s ease-in-out infinite}
 @keyframes lp{0%,100%{opacity:1}50%{opacity:.3}}
-.wlbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);font-weight:400}
+.wlbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink4)}
 .ir{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-#tw{flex:1;display:flex;align-items:center;border-radius:12px;padding:0 6px 0 14px;background:linear-gradient(180deg,var(--cream3) 0%,var(--cream2) 100%);border:1px solid rgba(160,145,120,.25);border-top-color:rgba(160,145,120,.35);box-shadow:inset 0 2px 6px rgba(160,145,120,.2),0 1px 0 var(--bdhi);transition:box-shadow .2s}
+#tw{flex:1;display:flex;align-items:center;border-radius:12px;padding:0 6px 0 14px;background:linear-gradient(180deg,var(--cream3),var(--cream2));border:1px solid rgba(160,145,120,.25);border-top-color:rgba(160,145,120,.35);box-shadow:inset 0 2px 6px rgba(160,145,120,.2),0 1px 0 var(--bdhi);transition:box-shadow .2s}
 #tw:focus-within{box-shadow:inset 0 2px 6px rgba(160,145,120,.2),0 0 0 2px rgba(124,92,191,.12),0 1px 0 var(--bdhi)}
-#ti{flex:1;background:none;border:none;outline:none;color:var(--ink);font-family:var(--sans);font-size:13px;font-weight:300;padding:11px 0;min-width:0;letter-spacing:.3px}
+#ti{flex:1;background:none;border:none;outline:none;color:var(--ink);font-family:var(--sans);font-size:13px;font-weight:300;padding:11px 0;min-width:0}
 #ti::placeholder{color:var(--ink4)}
-#snd{width:34px;height:34px;flex-shrink:0;border-radius:10px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#9870d0 0%,#7c5cbf 50%,#6040a0 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.15),3px 3px 8px var(--sd);transition:all .12s}
-#snd:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.25),1px 1px 4px var(--sd)}
+#snd{width:34px;height:34px;flex-shrink:0;border-radius:10px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#9870d0,#7c5cbf,#6040a0);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),3px 3px 8px var(--sd);transition:all .12s}
+#snd:active{transform:translateY(1px)}
 #snd:disabled{opacity:.35;cursor:not-allowed}
 #snd svg{width:14px;height:14px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #br{display:flex;align-items:center;justify-content:center;gap:20px}
-.sb{width:44px;height:44px;border-radius:12px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;background:linear-gradient(145deg,var(--white) 0%,var(--cream2) 100%);box-shadow:inset 0 1px 0 var(--bdhi),inset 0 -1px 0 rgba(160,145,120,.15),4px 4px 10px var(--sd),-2px -2px 6px var(--sl)}
+.sb{width:44px;height:44px;border-radius:12px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;background:linear-gradient(145deg,var(--white),var(--cream2));box-shadow:inset 0 1px 0 var(--bdhi),inset 0 -1px 0 rgba(160,145,120,.15),4px 4px 10px var(--sd),-2px -2px 6px var(--sl)}
 .sb:active{box-shadow:inset 0 2px 6px rgba(160,145,120,.25),1px 1px 3px var(--sd);transform:translateY(1px)}
 .sb svg{width:18px;height:18px;stroke:var(--ink2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
 .sb.on svg{stroke:var(--vio)}
 #mb{width:70px;height:70px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;transition:all .15s;
-  background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.6) 0%,transparent 45%),linear-gradient(145deg,var(--white) 0%,#e8e3da 40%,var(--cream3) 100%);
+  background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.6) 0%,transparent 45%),linear-gradient(145deg,var(--white),#e8e3da,var(--cream3));
   box-shadow:inset 0 2px 4px rgba(255,255,255,.9),inset 0 -2px 6px rgba(160,145,120,.2),0 0 0 2px var(--cream3),0 0 0 3px var(--bdr),8px 8px 20px var(--sd),-4px -4px 12px var(--sl)}
 #mb::before{content:'';position:absolute;top:8px;left:11px;width:26px;height:18px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.6) 0%,transparent 70%);transform:rotate(-15deg);pointer-events:none}
-#mb:active,#mb.on{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.2) 0%,transparent 45%),linear-gradient(145deg,var(--cream3) 0%,var(--cream2) 40%,var(--white) 100%);box-shadow:inset 0 3px 10px rgba(160,145,120,.3),inset 0 -1px 0 rgba(255,255,255,.5),0 0 0 2px var(--cream3),0 0 0 3px var(--bdr),4px 4px 10px var(--sd),0 0 18px rgba(124,92,191,.12);transform:translateY(2px)}
+#mb:active,#mb.on{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.2) 0%,transparent 45%),linear-gradient(145deg,var(--cream3),var(--cream2),var(--white));box-shadow:inset 0 3px 10px rgba(160,145,120,.3),0 0 0 2px var(--cream3),0 0 0 3px var(--bdr),4px 4px 10px var(--sd),0 0 18px rgba(124,92,191,.12);transform:translateY(2px)}
 #mb svg{width:24px;height:24px;stroke:var(--ink2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
 #mb.on svg{stroke:var(--vio)}
 #mb.proc svg{stroke:var(--gold);animation:pa 1s ease-in-out infinite}
@@ -159,36 +155,29 @@ canvas#wv{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 /* MODAL */
 #modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(200,190,175,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:flex-end}
 #modal.op{display:flex}
-.sht{width:100%;max-height:90vh;overflow-y:auto;padding:20px 18px 36px;animation:su .3s cubic-bezier(0.34,1.56,0.64,1);
-  background:linear-gradient(180deg,var(--white) 0%,var(--cream) 100%);border:1px solid var(--bdr);border-bottom:none;border-radius:20px 20px 0 0;
-  box-shadow:0 -8px 40px var(--sd),inset 0 1px 0 var(--bdhi)}
+.sht{width:100%;max-height:90vh;overflow-y:auto;padding:20px 18px 36px;animation:su .3s cubic-bezier(0.34,1.56,0.64,1);background:linear-gradient(180deg,var(--white),var(--cream));border:1px solid var(--bdr);border-bottom:none;border-radius:20px 20px 0 0;box-shadow:0 -8px 40px var(--sd),inset 0 1px 0 var(--bdhi)}
 @keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .shdl{width:32px;height:3px;background:var(--ink4);border-radius:2px;margin:0 auto 18px}
 .shttl{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--ink);margin-bottom:4px;letter-spacing:1px}
 .shtag{font-size:11px;color:var(--ink3);font-weight:300;margin-bottom:16px}
-
-/* API tab toggle */
-.api-tabs{display:flex;gap:0;margin-bottom:16px;border-radius:10px;overflow:hidden;border:1px solid var(--bdr);box-shadow:inset 0 2px 4px var(--sm)}
-.api-tab{flex:1;padding:10px 6px;font-size:12px;font-weight:400;border:none;cursor:pointer;transition:all .2s;text-align:center;letter-spacing:.3px;font-family:var(--sans)}
-.api-tab.on{background:linear-gradient(145deg,#f0eaf8 0%,#e4d8f4 100%);color:var(--vio);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.api-tabs{display:flex;margin-bottom:16px;border-radius:10px;overflow:hidden;border:1px solid var(--bdr);box-shadow:inset 0 2px 4px var(--sm)}
+.api-tab{flex:1;padding:10px 6px;font-size:12px;border:none;cursor:pointer;transition:all .2s;text-align:center;font-family:var(--sans);font-weight:400}
+.api-tab.on{background:linear-gradient(145deg,#f0eaf8,#e4d8f4);color:var(--vio)}
 .api-tab:not(.on){background:linear-gradient(145deg,var(--cream3),var(--cream2));color:var(--ink3)}
-
 .sg2{margin-bottom:14px}
 .slbl{font-size:10px;color:var(--ink3);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;display:block;font-weight:400}
-.sin{width:100%;background:linear-gradient(180deg,var(--cream3) 0%,var(--cream2) 100%);border:1px solid rgba(160,145,120,.25);border-top-color:rgba(160,145,120,.35);border-radius:10px;color:var(--ink);font-family:var(--sans);font-size:13px;font-weight:300;padding:11px 13px;outline:none;box-shadow:inset 0 2px 5px rgba(160,145,120,.15),0 1px 0 var(--bdhi);transition:box-shadow .2s}
+.sin{width:100%;background:linear-gradient(180deg,var(--cream3),var(--cream2));border:1px solid rgba(160,145,120,.25);border-top-color:rgba(160,145,120,.35);border-radius:10px;color:var(--ink);font-family:var(--sans);font-size:13px;font-weight:300;padding:11px 13px;outline:none;box-shadow:inset 0 2px 5px rgba(160,145,120,.15),0 1px 0 var(--bdhi);transition:box-shadow .2s}
 .sin:focus{box-shadow:inset 0 2px 5px rgba(160,145,120,.15),0 0 0 2px rgba(124,92,191,.12),0 1px 0 var(--bdhi)}
 .sin::placeholder{color:var(--ink4)}
 .hint{font-size:11px;color:var(--ink4);margin-top:5px;line-height:1.6;font-weight:300}
 .hint a{color:var(--goldd);text-decoration:none;font-weight:500}
-.hint .badge{display:inline-block;background:linear-gradient(135deg,#2d8a5e,#1a6a44);color:white;font-size:9px;letter-spacing:1px;padding:2px 7px;border-radius:100px;margin-right:4px;font-weight:500}
+.ftag{display:inline-block;background:linear-gradient(135deg,rgba(45,138,94,.15),rgba(45,138,94,.08));border:1px solid rgba(45,138,94,.25);color:var(--grn);font-size:10px;letter-spacing:1px;padding:3px 10px;border-radius:100px;margin-bottom:10px;font-weight:500}
+.savbtn{width:100%;border:none;border-radius:12px;color:white;font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:1px;padding:13px;cursor:pointer;margin-top:6px;background:linear-gradient(145deg,#9870d0,#7c5cbf,#6040a0);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),4px 4px 12px var(--sd);transition:all .12s}
+.savbtn:active{transform:translateY(1px)}
 
-/* Free label */
-.free-tag{display:inline-block;background:linear-gradient(135deg,rgba(45,138,94,.15),rgba(45,138,94,.08));border:1px solid rgba(45,138,94,.25);color:var(--grn);font-size:10px;letter-spacing:1px;padding:3px 10px;border-radius:100px;margin-bottom:10px;font-weight:500}
-
-.savbtn{width:100%;border:none;border-radius:12px;color:white;font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:1px;padding:13px;cursor:pointer;margin-top:6px;
-  background:linear-gradient(145deg,#9870d0 0%,#7c5cbf 50%,#6040a0 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),4px 4px 12px var(--sd),0 0 16px rgba(124,92,191,.15);transition:all .12s}
-.savbtn:active{transform:translateY(1px);box-shadow:inset 0 3px 8px rgba(0,0,0,.2),1px 1px 4px var(--sd)}
+/* Voice info box */
+#vinfo{background:linear-gradient(145deg,#f0eaf8,#e8e0f4);border:1px solid rgba(124,92,191,.2);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:11px;color:var(--ink2);line-height:1.7}
+#vinfo b{color:var(--vio);font-weight:500}
 
 #tst{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:linear-gradient(145deg,var(--white),var(--cream2));border:1px solid var(--bdr);border-radius:100px;padding:9px 18px;font-size:11px;letter-spacing:.5px;color:var(--ink2);z-index:200;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;box-shadow:inset 0 1px 0 var(--bdhi),3px 3px 10px var(--sd)}
 #tst.sh{opacity:1}
@@ -203,18 +192,17 @@ canvas#wv{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
       <div class="ls">Personal AI</div>
     </div>
     <div class="hbs">
-      <!-- API status badge -->
-      <div id="api-badge" onclick="openSettings()" title="API Status">
-        <div class="dot none" id="api-dot"></div>
-        <span id="api-lbl">Setup</span>
+      <div id="abadge" onclick="openSettings()">
+        <div class="dot dnone" id="adot"></div>
+        <span id="albl">Setup</span>
       </div>
-      <button class="hb" id="vbtn" onclick="toggleVoice()" title="Voice">
+      <button class="hb" id="vbtn" onclick="toggleVoice()">
         <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path id="vp" d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
       </button>
-      <button class="hb" onclick="clearChat()" title="Clear">
+      <button class="hb" onclick="clearChat()">
         <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
       </button>
-      <button class="hb" onclick="openSettings()" title="Settings">
+      <button class="hb" onclick="openSettings()">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
     </div>
@@ -248,7 +236,7 @@ canvas#wv{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
       <p style="margin-top:4px">Ya mic dabao aur seedha bolo</p>
       <div class="sgs">
         <div class="sg" onclick="qa('Aaj ka mausam kaisa hai?')">Mausam</div>
-        <div class="sg" onclick="qa('Mujhe ek funny joke sunao')">Joke</div>
+        <div class="sg" onclick="qa('Ek funny joke sunao')">Joke</div>
         <div class="sg" onclick="qa('Mujhe motivate karo')">Motivation</div>
         <div class="sg" onclick="qa('Tell me a fun fact')">Fun Fact</div>
         <div class="sg" onclick="qa('Расскажи что-нибудь интересное')">Русский</div>
@@ -262,7 +250,7 @@ canvas#wv{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
   </div>
 
   <div id="pnl">
-    <div id="wwr"><div class="wled" id="wled"></div><span class="wlbl">Listening for "KIRA"</span></div>
+    <div id="wwr"><div class="wled" id="wled"></div><span class="wlbl" id="wlbl">Listening for "KIRA"</span></div>
     <div class="ir">
       <div id="tw">
         <input type="text" id="ti" placeholder="Type anything for KIRA..." autocomplete="off" onkeydown="hk(event)">
@@ -272,13 +260,13 @@ canvas#wv{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
       </div>
     </div>
     <div id="br">
-      <button class="sb on" id="vsb" onclick="toggleVoice()" title="Voice">
+      <button class="sb on" id="vsb" onclick="toggleVoice()">
         <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
       </button>
-      <button id="mb" onclick="manualMic()" title="Push to talk">
+      <button id="mb" onclick="manualMic()">
         <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
       </button>
-      <button class="sb" id="slpb" onclick="toggleSleep()" title="Sleep">
+      <button class="sb" id="slpb" onclick="toggleSleep()">
         <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
@@ -291,68 +279,98 @@ canvas#wv{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
     <div class="shdl"></div>
     <div class="shttl">Settings</div>
     <p class="shtag">API choose karo — dono free hain</p>
-
     <div class="api-tabs">
-      <button class="api-tab on" id="tab-groq" onclick="switchTab('groq')">⚡ Groq (Recommended)</button>
-      <button class="api-tab" id="tab-gemini" onclick="switchTab('gemini')">✦ Gemini</button>
+      <button class="api-tab on" id="tg" onclick="swTab('groq')">⚡ Groq (Best)</button>
+      <button class="api-tab" id="tgm" onclick="swTab('gemini')">✦ Gemini</button>
     </div>
-
-    <!-- GROQ PANEL -->
-    <div id="panel-groq">
-      <div class="free-tag">✓ Free — 14,400 requests/day</div>
+    <div id="pg">
+      <div class="ftag">✓ Free — 14,400 req/day — Fastest</div>
       <div class="sg2">
         <label class="slbl">Groq API Key</label>
-        <input type="password" id="sk-groq" class="sin" placeholder="gsk_...">
-        <p class="hint">
-          <span class="badge">FREE</span>
-          <a href="https://console.groq.com" target="_blank">console.groq.com</a> → Sign up → API Keys → Create Key
-        </p>
+        <input type="password" id="sk-g" class="sin" placeholder="gsk_...">
+        <p class="hint"><a href="https://console.groq.com" target="_blank">console.groq.com</a> → Sign up → API Keys → Create</p>
       </div>
     </div>
-
-    <!-- GEMINI PANEL -->
-    <div id="panel-gemini" style="display:none">
-      <div class="free-tag">✓ Free — limited daily quota</div>
+    <div id="pgm" style="display:none">
+      <div class="ftag">✓ Free — limited daily quota</div>
       <div class="sg2">
         <label class="slbl">Gemini API Key</label>
-        <input type="password" id="sk-gemini" class="sin" placeholder="AIzaSy...">
-        <p class="hint">
-          <span class="badge">FREE</span>
-          <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com</a> → Get API Key
-        </p>
+        <input type="password" id="sk-gm" class="sin" placeholder="AIzaSy...">
+        <p class="hint"><a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com</a> → Get API Key</p>
       </div>
     </div>
-
     <div class="sg2" style="margin-top:8px">
       <label class="slbl">Tumhara Naam</label>
       <input type="text" id="sn" class="sin" placeholder="Rahul">
     </div>
     <div class="sg2">
       <label class="slbl">KIRA ki Personality</label>
-      <textarea id="sp" class="sin" rows="3" placeholder="KIRA ek friendly aur helpful AI hai..."></textarea>
+      <textarea id="sp" class="sin" rows="2" placeholder="KIRA ek friendly aur helpful AI hai..."></textarea>
     </div>
     <div class="sg2">
       <label class="slbl">Default Language</label>
       <select id="sl" class="sin"></select>
     </div>
+    <!-- Voice debug info -->
+    <div id="vinfo">Loading voice info...</div>
     <button class="savbtn" onclick="saveS()">Activate KIRA</button>
   </div>
 </div>
 <div id="tst"></div>
 
 <script>
+/* ══ PWA MANIFEST — inline so no extra file needed ══ */
+(function(){
+  const manifest = {
+    name: "KIRA AI",
+    short_name: "KIRA",
+    description: "Personal AI Voice Assistant",
+    start_url: "./",
+    display: "standalone",
+    orientation: "portrait",
+    background_color: "#f5f2ed",
+    theme_color: "#f5f2ed",
+    icons: [
+      { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Ccircle cx='96' cy='96' r='96' fill='%23f5f2ed'/%3E%3Ccircle cx='96' cy='96' r='70' fill='%23e8e3da'/%3E%3Cpath d='M96 52L103 76L127 83L103 90L96 114L89 90L65 83L89 76Z' fill='%23b8966e' stroke='%23b8966e' stroke-width='1'/%3E%3C/svg%3E", sizes: "192x192", type: "image/svg+xml" },
+      { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='256' fill='%23f5f2ed'/%3E%3Ccircle cx='256' cy='256' r='190' fill='%23e8e3da'/%3E%3Cpath d='M256 140L270 196L326 213L270 230L256 286L242 230L186 213L242 196Z' fill='%23b8966e'/%3E%3C/svg%3E", sizes: "512x512", type: "image/svg+xml" }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  document.getElementById('manifest-link').href = url;
+})();
+
+/* ══ SERVICE WORKER — for PWA install ══ */
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'kira-v1';
+    self.addEventListener('install', e => {
+      self.skipWaiting();
+    });
+    self.addEventListener('activate', e => {
+      e.waitUntil(clients.claim());
+    });
+    self.addEventListener('fetch', e => {
+      if (e.request.mode === 'navigate') {
+        e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+      }
+    });
+  `;
+  const swBlob = new Blob([swCode], {type:'application/javascript'});
+  const swUrl = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swUrl, {scope: './'}).catch(()=>{});
+}
+
 /* ══ WAVE ══ */
 const cv=document.getElementById('wv'),cx=cv.getContext('2d');
 let wp=0,wa=4,wt=4,wc=[184,150,110],wtc=[184,150,110];
 const lerp=(a,b,t)=>a+(b-a)*t;
 const lerpC=(a,b,t)=>a.map((v,i)=>Math.round(lerp(v,b[i],t)));
 function drawW(){
-  const W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);
-  wa=lerp(wa,wt,.05);wc=lerpC(wc,wtc,.04);
+  const W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);wa=lerp(wa,wt,.05);wc=lerpC(wc,wtc,.04);
   const[r,g,b]=wc;
   for(let w=0;w<3;w++){
-    cx.beginPath();
-    const off=(w*Math.PI*2)/3,amp=wa*(1-w*.2),freq=.025+w*.005,spd=.04+w*.01,alpha=.25-w*.06;
+    cx.beginPath();const off=(w*Math.PI*2)/3,amp=wa*(1-w*.2),freq=.025+w*.005,spd=.04+w*.01,alpha=.25-w*.06;
     for(let x=0;x<=W;x++){const y=H/2+Math.sin(x*freq+wp*spd+off)*amp+Math.sin(x*freq*1.8+wp*spd*1.3+off)*amp*.4;x===0?cx.moveTo(x,y):cx.lineTo(x,y);}
     cx.lineTo(W,H);cx.lineTo(0,H);cx.closePath();cx.fillStyle=`rgba(${r},${g},${b},${alpha})`;cx.fill();
   }
@@ -368,108 +386,233 @@ const LANGS=[
   {code:'de-DE',name:'German',e:'🇩🇪'},{code:'ja-JP',name:'Japanese',e:'🇯🇵'},{code:'ar-SA',name:'Arabic',e:'🇸🇦'},
   {code:'ko-KR',name:'Korean',e:'🇰🇷'},{code:'es-ES',name:'Spanish',e:'🇪🇸'},{code:'it-IT',name:'Italian',e:'🇮🇹'}
 ];
-const WAKE=['kira','hey kira','hi kira','ai kira','ए kira','ok kira'];
+const WAKE=['kira','hey kira','hi kira','ai kira','ए kira','ए kira','ok kira','okay kira','किरा','हे किरा'];
 let C={provider:'groq',groqKey:'',geminiKey:'',name:'Yaar',lang:'hi-IN',voiceOn:true,persona:''};
-let hist=[],AS='idle',rec=null,wl=null,sv=null,curTab='groq';
+let hist=[],AS='idle',rec=null,wkLock=null,sv=null,curTab='groq';
+let voiceRetry=0;
 
 function init(){
-  try{const s=localStorage.getItem('kira6');if(s)C={...C,...JSON.parse(s)};}catch(e){}
+  try{const s=localStorage.getItem('kira7');if(s)C={...C,...JSON.parse(s)};}catch(e){}
   curTab=C.provider||'groq';
   bLS();bSel();
-  speechSynthesis.addEventListener('voiceschanged',lv);lv();
+  /* Load voices with retry — Android needs time */
+  loadVoicesWithRetry();
+  speechSynthesis.addEventListener('voiceschanged',()=>{loadVoicesWithRetry();});
   updVI();updBadge();
   const key=C.provider==='groq'?C.groqKey:C.geminiKey;
   if(!key){setTimeout(()=>{toast('API key setup karo');openSettings();},900);}
   else{startWW();rWL();}
 }
 
-/* ══ API BADGE ══ */
-function updBadge(){
-  const key=C.provider==='groq'?C.groqKey:C.geminiKey;
-  const dot=document.getElementById('api-dot');
-  const lbl=document.getElementById('api-lbl');
-  if(!key){dot.className='dot none';lbl.textContent='Setup';}
-  else{dot.className='dot ok';lbl.textContent=C.provider==='groq'?'Groq':'Gemini';}
+/* ══ FEMALE VOICE — Android-specific robust selection ══ */
+function loadVoicesWithRetry(){
+  const vs=speechSynthesis.getVoices();
+  if(!vs.length && voiceRetry<10){
+    voiceRetry++;
+    setTimeout(loadVoicesWithRetry, 300);
+    return;
+  }
+  pickFemaleVoice(vs);
+  updateVoiceInfo(vs);
 }
 
-/* ══ SETTINGS TABS ══ */
-function switchTab(t){
-  curTab=t;
-  document.getElementById('tab-groq').classList.toggle('on',t==='groq');
-  document.getElementById('tab-gemini').classList.toggle('on',t==='gemini');
-  document.getElementById('panel-groq').style.display=t==='groq'?'block':'none';
-  document.getElementById('panel-gemini').style.display=t==='gemini'?'block':'none';
+function pickFemaleVoice(vs){
+  if(!vs||!vs.length){sv=null;return;}
+  const lc=C.lang.split('-')[0];
+
+  /* 
+   * ANDROID FEMALE VOICE STRATEGY:
+   * 1. Exact female keyword match for the language
+   * 2. Google voices (usually female by default on Android)
+   * 3. Any voice for the language
+   * 4. English female fallback
+   * Always set high pitch to ensure feminine sound
+   */
+  const femKw=['female','woman','girl','zira','samantha','karen','moira','tessa','fiona',
+    'veena','lekha','heera','priya','raveena','aditi',
+    'google hindi female','google uk english female','google us english female',
+    'microsoft zira','microsoft heera','microsoft priya'];
+
+  /* Priority 1: Named female voice for this language */
+  let found = vs.find(v=>v.lang.startsWith(lc)&&femKw.some(k=>v.name.toLowerCase().includes(k)));
+
+  /* Priority 2: Google voice for language (Android — usually female) */
+  if(!found) found = vs.find(v=>v.lang.startsWith(lc)&&v.name.toLowerCase().startsWith('google'));
+
+  /* Priority 3: Any online voice for language (usually better quality, often female) */
+  if(!found) found = vs.find(v=>v.lang.startsWith(lc)&&!v.localService);
+
+  /* Priority 4: Any local voice for language */
+  if(!found) found = vs.find(v=>v.lang.startsWith(lc));
+
+  /* Priority 5: English Google female */
+  if(!found) found = vs.find(v=>v.lang.startsWith('en')&&v.name.toLowerCase().includes('google'));
+
+  /* Priority 6: Any English female keyword */
+  if(!found) found = vs.find(v=>v.lang.startsWith('en')&&femKw.some(k=>v.name.toLowerCase().includes(k)));
+
+  /* Last resort */
+  if(!found && vs.length) found = vs[0];
+
+  sv = found||null;
 }
 
-/* ══ VOICE ══ */
-function lv(){
-  const vs=speechSynthesis.getVoices();if(!vs.length)return;
-  const lc2=C.lang.split('-')[0];
-  const fem=['female','woman','girl','zira','samantha','karen','moira','tessa','fiona','veena','lekha','heera','priya','google hindi female','google uk english female','google us english female'];
-  sv=vs.find(v=>v.lang.startsWith(lc2)&&fem.some(k=>v.name.toLowerCase().includes(k)))||
-     vs.find(v=>v.lang.startsWith(lc2)&&v.name.toLowerCase().includes('google')&&!v.name.toLowerCase().includes('male'))||
-     vs.find(v=>v.lang.startsWith(lc2)&&v.localService)||
-     vs.find(v=>v.lang.startsWith(lc2))||
-     vs.find(v=>v.lang.startsWith('en')&&fem.some(k=>v.name.toLowerCase().includes(k)))||
-     vs[0]||null;
+function updateVoiceInfo(vs){
+  const el=document.getElementById('vinfo');
+  if(!vs||!vs.length){el.innerHTML='<b>Voice:</b> Loading...';return;}
+  const lc=C.lang.split('-')[0];
+  const langVoices=vs.filter(v=>v.lang.startsWith(lc));
+  el.innerHTML=`<b>Active Voice:</b> ${sv?sv.name:'None'}<br><b>Available for ${C.lang}:</b> ${langVoices.length} voices<br><small style="color:var(--ink4)">${langVoices.slice(0,3).map(v=>v.name).join(', ')}${langVoices.length>3?'...':''}</small>`;
 }
+
 function speak(text,cb){
   if(!C.voiceOn){cb&&cb();return;}
   speechSynthesis.cancel();
+  /* Re-pick voice each time in case voices loaded late */
+  const vs=speechSynthesis.getVoices();
+  if(vs.length)pickFemaleVoice(vs);
+
   const clean=text.replace(/[*_#`~\[\]]/g,'').replace(/https?:\/\/\S+/g,'').replace(/\n+/g,' ').trim();
   const u=new SpeechSynthesisUtterance(clean);
-  if(!sv)lv();if(sv)u.voice=sv;
-  u.lang=C.lang;u.rate=0.92;u.pitch=1.25;u.volume=1;
+  if(sv)u.voice=sv;
+  u.lang=C.lang;
+  u.rate=0.9;
+  u.pitch=1.4;   /* HIGH pitch = clearly feminine */
+  u.volume=1;
   setState('speaking');
   u.onend=()=>{setState('idle');cb&&cb();};
   u.onerror=()=>{setState('idle');cb&&cb();};
+  /* Android Chrome bug: long utterances get cut off — split into chunks */
+  if(clean.length>200){
+    const parts=splitText(clean);
+    speakParts(parts,0,cb);
+    return;
+  }
   speechSynthesis.speak(u);
 }
+
+function splitText(text){
+  /* Split on sentence boundaries */
+  return text.match(/[^।.!?]+[।.!?]*/g)||[text];
+}
+
+function speakParts(parts,idx,cb){
+  if(idx>=parts.length){setState('idle');cb&&cb();return;}
+  const vs=speechSynthesis.getVoices();if(vs.length)pickFemaleVoice(vs);
+  const u=new SpeechSynthesisUtterance(parts[idx].trim());
+  if(sv)u.voice=sv;
+  u.lang=C.lang;u.rate=0.9;u.pitch=1.4;u.volume=1;
+  u.onend=()=>speakParts(parts,idx+1,cb);
+  u.onerror=()=>{setState('idle');cb&&cb();};
+  speechSynthesis.speak(u);
+}
+
 function toggleVoice(){C.voiceOn=!C.voiceOn;saveC();if(!C.voiceOn)speechSynthesis.cancel();updVI();toast(C.voiceOn?'Voice on':'Voice off');}
 function updVI(){const on=C.voiceOn;document.getElementById('vsb').classList.toggle('on',on);document.getElementById('vp').style.opacity=on?'1':'0.2';}
 
-/* ══ WAKE WORD ══ */
-function startWW(){setState('idle');setWWL(true);doWW();}
+/* ══ WAKE WORD — Continuous loop ══ */
+let wwActive=false;
+function startWW(){setState('idle');setWWL(true);wwActive=true;doWW();}
+function stopWW(){wwActive=false;stopR();}
+
 function doWW(){
-  if(AS!=='idle')return;
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
-  stopR();rec=new SR();rec.continuous=false;rec.interimResults=false;rec.maxAlternatives=3;rec.lang=C.lang;
-  rec.onresult=e=>{const t=Array.from(e.results[0]).map(r=>r.transcript.toLowerCase()).join(' ');if(WAKE.some(w=>t.includes(w))){let cl=t;WAKE.forEach(w=>{cl=cl.replace(new RegExp(w,'gi'),'').trim();});wakeUp(cl);}else setTimeout(doWW,200);};
-  rec.onerror=err=>{if(err.error==='not-allowed'){toast('Mic permission required');return;}if(AS==='idle')setTimeout(doWW,400);};
-  rec.onend=()=>{if(AS==='idle')setTimeout(doWW,250);};
-  try{rec.start();}catch(e){setTimeout(doWW,500);}
-}
-function wakeUp(extra){toast('KIRA active ✦');rWL();if(extra&&extra.length>2)handleInput(extra);else{setState('listening');setWWL(false);setLT('Sun rahi hoon...');listenCmd();}}
-function listenCmd(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
-  stopR();rec=new SR();rec.continuous=false;rec.interimResults=true;rec.lang=C.lang;
-  rec.onresult=e=>{const t=e.results[0][0].transcript,f=e.results[0].isFinal;setLT(t);if(f){setLT('');handleInput(t);}};
-  rec.onerror=()=>{setLT('');setState('idle');setWWL(true);setTimeout(doWW,300);};
-  rec.onend=()=>{if(AS==='listening'){setLT('');setState('idle');setWWL(true);setTimeout(doWW,300);}};
-  try{rec.start();}catch(e){}
-}
-function stopR(){if(rec){try{rec.abort();}catch(e){}}}
-function manualMic(){
-  if(!(C.provider==='groq'?C.groqKey:C.geminiKey)){openSettings();return;}
-  if(AS==='speaking'){speechSynthesis.cancel();reboot();return;}
-  if(AS==='listening'){stopR();setState('idle');setWWL(true);setTimeout(doWW,300);return;}
-  stopR();setState('listening');setWWL(false);setLT('Sun rahi hoon...');listenCmd();
+  if(!wwActive||AS!=='idle')return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById('wlbl').textContent='Browser support nahi';return;}
+  stopR();
+  rec=new SR();
+  rec.continuous=false;
+  rec.interimResults=false;
+  rec.maxAlternatives=5;  /* More alternatives = better detection */
+  rec.lang=C.lang;
+
+  rec.onresult=e=>{
+    /* Check ALL alternatives */
+    const allTexts=[];
+    for(let i=0;i<e.results.length;i++){
+      for(let j=0;j<e.results[i].length;j++){
+        allTexts.push(e.results[i][j].transcript.toLowerCase());
+      }
+    }
+    const combined=allTexts.join(' ');
+    console.log('Heard:',combined);  /* Debug */
+
+    if(WAKE.some(w=>combined.includes(w))){
+      let cl=combined;
+      WAKE.forEach(w=>{cl=cl.replace(new RegExp(w,'gi'),'').trim();});
+      wakeUp(cl);
+    } else {
+      if(wwActive&&AS==='idle')setTimeout(doWW,100);
+    }
+  };
+  rec.onerror=err=>{
+    if(err.error==='not-allowed'){
+      document.getElementById('wlbl').textContent='Mic permission required!';
+      setWWL(false);
+      return;
+    }
+    /* Restart on any other error */
+    if(wwActive&&AS==='idle')setTimeout(doWW,500);
+  };
+  rec.onend=()=>{
+    if(wwActive&&AS==='idle')setTimeout(doWW,100);
+  };
+  try{rec.start();}catch(e){if(wwActive&&AS==='idle')setTimeout(doWW,500);}
 }
 
-/* ══ TEXT INPUT ══ */
+function wakeUp(extra){
+  toast('✦ KIRA active!');
+  rWL();
+  if(extra&&extra.trim().length>2){
+    handleInput(extra.trim());
+  } else {
+    setState('listening');
+    setWWL(false);
+    setLT('Bol...');
+    listenCmd();
+  }
+}
+
+function listenCmd(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  stopR();
+  rec=new SR();rec.continuous=false;rec.interimResults=true;rec.lang=C.lang;
+  rec.onresult=e=>{
+    const t=e.results[0][0].transcript;
+    const isFinal=e.results[0].isFinal;
+    setLT(t);
+    if(isFinal){setLT('');handleInput(t);}
+  };
+  rec.onerror=()=>{setLT('');setState('idle');setWWL(true);if(wwActive)setTimeout(doWW,300);};
+  rec.onend=()=>{if(AS==='listening'){setLT('');setState('idle');setWWL(true);if(wwActive)setTimeout(doWW,300);}};
+  try{rec.start();}catch(e){setState('idle');setWWL(true);if(wwActive)setTimeout(doWW,300);}
+}
+
+function stopR(){if(rec){try{rec.stop();rec=null;}catch(e){rec=null;}}}
+
+function manualMic(){
+  const key=C.provider==='groq'?C.groqKey:C.geminiKey;
+  if(!key){openSettings();return;}
+  if(AS==='speaking'){speechSynthesis.cancel();reboot();return;}
+  if(AS==='listening'){stopR();setState('idle');setWWL(true);if(wwActive)setTimeout(doWW,300);return;}
+  stopR();wwActive=false;
+  setState('listening');setWWL(false);setLT('Sun rahi hoon...');listenCmd();
+}
+
+/* ══ INPUT ══ */
 function hk(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendTxt();}}
 function sendTxt(){
   const v=document.getElementById('ti').value.trim();
   const key=C.provider==='groq'?C.groqKey:C.geminiKey;
   if(!v||!key){if(!key)openSettings();return;}
-  document.getElementById('ti').value='';stopR();
+  document.getElementById('ti').value='';stopR();wwActive=false;
   document.getElementById('wl').style.display='none';handleInput(v);
 }
-function qa(q){const key=C.provider==='groq'?C.groqKey:C.geminiKey;if(!key){openSettings();return;}document.getElementById('wl').style.display='none';stopR();handleInput(q);}
+function qa(q){const key=C.provider==='groq'?C.groqKey:C.geminiKey;if(!key){openSettings();return;}document.getElementById('wl').style.display='none';stopR();wwActive=false;handleInput(q);}
 
 /* ══ CORE ══ */
 async function handleInput(text){
-  if(!text||text.length<1){reboot();return;}
+  if(!text||text.trim().length<1){reboot();return;}
   addMsg('u',text);setState('thinking');showTyp(true);
   document.getElementById('snd').disabled=true;document.getElementById('mb').classList.add('proc');
   const reply=await callAI(text);
@@ -477,76 +620,42 @@ async function handleInput(text){
   addMsg('a',reply);
   if(C.voiceOn)speak(reply,()=>reboot());else reboot();
 }
-function reboot(){if(AS!=='sleeping'){setState('idle');setWWL(true);setTimeout(doWW,400);}}
-
-/* ══ AI CALL — AUTO SWITCH GROQ / GEMINI ══ */
-async function callAI(text){
-  if(C.provider==='groq')return await callGroq(text);
-  return await callGemini(text);
+function reboot(){
+  wwActive=true;
+  if(AS!=='sleeping'){setState('idle');setWWL(true);setTimeout(doWW,400);}
 }
 
-/* GROQ — Fast & Free (14400 req/day) */
+/* ══ AI ══ */
+function getSys(){return C.persona||`You are KIRA, a warm, smart and helpful personal AI for ${C.name}. ALWAYS reply in the same language the user speaks. Hindi→Hindi, English→English, Russian→Russian, Chinese→Chinese, Punjabi→Punjabi. Be concise and natural. Today: ${new Date().toLocaleDateString('en-IN',{dateStyle:'full'})}.`;}
+
+async function callAI(text){return C.provider==='groq'?callGroq(text):callGemini(text);}
+
 async function callGroq(text){
   const sys=getSys();
-  hist.push({role:'user',content:text});
-  if(hist.length>20)hist=hist.slice(-20);
+  hist.push({role:'user',content:text});if(hist.length>20)hist=hist.slice(-20);
   try{
-    const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{
-      method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+C.groqKey},
-      body:JSON.stringify({
-        model:'llama-3.3-70b-versatile',
-        messages:[{role:'system',content:sys},...hist],
-        max_tokens:400,temperature:0.85
-      })
-    });
-    const d=await r.json();
-    if(d.error)throw new Error(d.error.message);
+    const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+C.groqKey},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'system',content:sys},...hist],max_tokens:400,temperature:0.85})});
+    const d=await r.json();if(d.error)throw new Error(d.error.message);
     const rep=d.choices?.[0]?.message?.content||'Please try again.';
-    hist.push({role:'assistant',content:rep});
-    document.getElementById('api-dot').className='dot ok';
-    return rep;
-  }catch(e){
-    hist.pop();
-    document.getElementById('api-dot').className='dot err';
-    if(e.message?.includes('401')||e.message?.includes('invalid'))return 'Groq API key galat hai. Settings mein check karo.';
-    if(e.message?.includes('429'))return 'Thodi der baad try karo — rate limit.';
-    return 'Error: '+e.message;
-  }
+    hist.push({role:'assistant',content:rep});updDot('ok','Groq');return rep;
+  }catch(e){hist.pop();updDot('err','Error');
+    if(e.message?.includes('401'))return 'Groq API key galat hai. Settings check karo.';
+    if(e.message?.includes('429'))return 'Thodi der baad try karo.';
+    return 'Error: '+e.message;}
 }
 
-/* GEMINI */
 async function callGemini(text){
   const sys=getSys();
-  // Use Gemini format history
-  const gHist=hist.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
-  gHist.push({role:'user',parts:[{text}]});
-  hist.push({role:'user',content:text});
-  if(hist.length>20)hist=hist.slice(-20);
+  const gH=hist.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
+  gH.push({role:'user',parts:[{text}]});hist.push({role:'user',content:text});if(hist.length>20)hist=hist.slice(-20);
   try{
-    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${C.geminiKey}`,
-      {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-        system_instruction:{parts:[{text:sys}]},
-        contents:gHist,
-        generationConfig:{maxOutputTokens:350,temperature:0.85},
-        safetySettings:[{category:"HARM_CATEGORY_HARASSMENT",threshold:"BLOCK_ONLY_HIGH"},{category:"HARM_CATEGORY_HATE_SPEECH",threshold:"BLOCK_ONLY_HIGH"},{category:"HARM_CATEGORY_SEXUALLY_EXPLICIT",threshold:"BLOCK_ONLY_HIGH"},{category:"HARM_CATEGORY_DANGEROUS_CONTENT",threshold:"BLOCK_ONLY_HIGH"}]
-      })});
-    const d=await r.json();
-    if(d.error)throw new Error(d.error.message);
-    const rep=d.candidates?.[0]?.content?.parts?.[0]?.text||'Please try again.';
-    hist.push({role:'assistant',content:rep});
-    document.getElementById('api-dot').className='dot ok';
-    return rep;
-  }catch(e){
-    hist.pop();
-    document.getElementById('api-dot').className='dot err';
-    if(e.message?.includes('quota')||e.message?.includes('429'))return 'Gemini quota khatam. Groq use karo Settings mein (zyada free quota hai).';
-    if(e.message?.includes('API_KEY')||e.message?.includes('401'))return 'Gemini API key galat hai.';
-    return 'Error: '+e.message;
-  }
-}
-
-function getSys(){
-  return C.persona||`You are KIRA, a warm, smart and helpful personal AI for ${C.name}. Detect and ALWAYS respond in the SAME language the user uses. Hindi→Hindi, English→English, Russian→Russian, Chinese→Chinese, Punjabi→Punjabi. Be concise, natural and friendly. Today: ${new Date().toLocaleDateString('en-IN',{dateStyle:'full'})}.`;
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${C.geminiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system_instruction:{parts:[{text:sys}]},contents:gH,generationConfig:{maxOutputTokens:350,temperature:0.85},safetySettings:[{category:"HARM_CATEGORY_HARASSMENT",threshold:"BLOCK_ONLY_HIGH"},{category:"HARM_CATEGORY_HATE_SPEECH",threshold:"BLOCK_ONLY_HIGH"},{category:"HARM_CATEGORY_SEXUALLY_EXPLICIT",threshold:"BLOCK_ONLY_HIGH"},{category:"HARM_CATEGORY_DANGEROUS_CONTENT",threshold:"BLOCK_ONLY_HIGH"}]})});
+    const d=await r.json();if(d.error)throw new Error(d.error.message);
+    const rep=d.candidates?.[0]?.content?.parts?.[0]?.text||'Try again.';
+    hist.push({role:'assistant',content:rep});updDot('ok','Gemini');return rep;
+  }catch(e){hist.pop();updDot('err','Error');
+    if(e.message?.includes('quota')||e.message?.includes('429'))return 'Gemini quota khatam. Settings mein Groq use karo.';
+    return 'Error: '+e.message;}
 }
 
 /* ══ UI ══ */
@@ -566,42 +675,31 @@ function addMsg(r,text){
   chat.insertBefore(row,typ);chat.scrollTop=99999;
 }
 function clearChat(){hist=[];document.querySelectorAll('.mr').forEach(m=>m.remove());document.getElementById('wl').style.display='';toast('Chat cleared');}
-function toggleSleep(){if(AS==='sleeping'){document.getElementById('slpb').classList.remove('on');startWW();rWL();toast('KIRA active');}else{speechSynthesis.cancel();stopR();setState('sleeping');setWWL(false);document.getElementById('slpb').classList.add('on');if(wl){wl.release();wl=null;}toast('KIRA sleeping');}}
+function toggleSleep(){if(AS==='sleeping'){document.getElementById('slpb').classList.remove('on');wwActive=true;startWW();rWL();toast('KIRA active');}else{speechSynthesis.cancel();stopR();wwActive=false;setState('sleeping');setWWL(false);document.getElementById('slpb').classList.add('on');if(wkLock){wkLock.release();wkLock=null;}toast('KIRA sleeping');}}
+function updBadge(){const key=C.provider==='groq'?C.groqKey:C.geminiKey;const dot=document.getElementById('adot');const lbl=document.getElementById('albl');if(!key){dot.className='dot dnone';lbl.textContent='Setup';}else{dot.className='dot dok';lbl.textContent=C.provider==='groq'?'Groq':'Gemini';}}
+function updDot(s,lbl){document.getElementById('adot').className='dot d'+s;document.getElementById('albl').textContent=lbl;}
 
 /* LANG */
 function bLS(){document.getElementById('lsb').innerHTML=LANGS.map(l=>`<div class="lp ${l.code===C.lang?'on':''}" onclick="swL('${l.code}')">${l.e} ${l.name}</div>`).join('');}
 function bSel(){document.getElementById('sl').innerHTML=LANGS.map(l=>`<option value="${l.code}" ${l.code===C.lang?'selected':''}>${l.e} ${l.name}</option>`).join('');}
-function swL(c){C.lang=c;saveC();bLS();lv();toast(LANGS.find(l=>l.code===c)?.name);if(AS==='idle'){stopR();setTimeout(doWW,300);}}
+function swL(c){C.lang=c;saveC();bLS();loadVoicesWithRetry();toast(LANGS.find(l=>l.code===c)?.name);if(AS==='idle'){stopR();if(wwActive)setTimeout(doWW,300);}}
 
 /* SETTINGS */
-function openSettings(){
-  document.getElementById('sk-groq').value=C.groqKey||'';
-  document.getElementById('sk-gemini').value=C.geminiKey||'';
-  document.getElementById('sn').value=C.name||'';
-  document.getElementById('sp').value=C.persona||'';
-  document.getElementById('sl').value=C.lang;
-  switchTab(curTab);
-  document.getElementById('modal').classList.add('op');
-}
+function swTab(t){curTab=t;document.getElementById('tg').classList.toggle('on',t==='groq');document.getElementById('tgm').classList.toggle('on',t==='gemini');document.getElementById('pg').style.display=t==='groq'?'block':'none';document.getElementById('pgm').style.display=t==='gemini'?'block':'none';}
+function openSettings(){document.getElementById('sk-g').value=C.groqKey||'';document.getElementById('sk-gm').value=C.geminiKey||'';document.getElementById('sn').value=C.name||'';document.getElementById('sp').value=C.persona||'';document.getElementById('sl').value=C.lang;swTab(curTab);updateVoiceInfo(speechSynthesis.getVoices());document.getElementById('modal').classList.add('op');}
 function mc(e){if(e.target===document.getElementById('modal'))document.getElementById('modal').classList.remove('op');}
 function saveS(){
-  C.provider=curTab;
-  C.groqKey=document.getElementById('sk-groq').value.trim();
-  C.geminiKey=document.getElementById('sk-gemini').value.trim();
-  C.name=document.getElementById('sn').value.trim()||'Yaar';
-  C.persona=document.getElementById('sp').value.trim();
-  C.lang=document.getElementById('sl').value;
-  saveC();document.getElementById('modal').classList.remove('op');
-  bLS();bSel();lv();updBadge();
-  toast('KIRA ready ✦');
+  C.provider=curTab;C.groqKey=document.getElementById('sk-g').value.trim();C.geminiKey=document.getElementById('sk-gm').value.trim();
+  C.name=document.getElementById('sn').value.trim()||'Yaar';C.persona=document.getElementById('sp').value.trim();C.lang=document.getElementById('sl').value;
+  saveC();document.getElementById('modal').classList.remove('op');bLS();bSel();loadVoicesWithRetry();updBadge();toast('KIRA ready ✦');
   const key=C.provider==='groq'?C.groqKey:C.geminiKey;
-  if(key){if(AS==='sleeping')toggleSleep();else{stopR();startWW();rWL();}}
+  if(key){if(AS==='sleeping')toggleSleep();else{stopR();wwActive=true;startWW();rWL();}}
 }
-function saveC(){localStorage.setItem('kira6',JSON.stringify(C));}
+function saveC(){localStorage.setItem('kira7',JSON.stringify(C));}
 
 /* WAKE LOCK */
-async function rWL(){try{if(navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null;});}}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')rWL();});
+async function rWL(){try{if(navigator.wakeLock&&!wkLock){wkLock=await navigator.wakeLock.request('screen');wkLock.addEventListener('release',()=>{wkLock=null;});}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){rWL();if(wwActive&&AS==='idle')setTimeout(doWW,500);}});
 
 /* TOAST */
 function toast(msg,ms=2200){const t=document.getElementById('tst');t.textContent=msg;t.classList.add('sh');setTimeout(()=>t.classList.remove('sh'),ms);}
